@@ -7,425 +7,416 @@
 <link rel="icon" href="data:,">
 <title>勉強サイト テキストファイル版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ed; --ink:#1a2420; --muted:#5c6b62; --line:#d8ddd8;
-  --green:#166534; --green2:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7; --folder:#facc15; --folder-dark:#eab308;
-  --red:#b91c1c; --red-bg:#fee2e2; --blue:#1d4ed8; --blue-bg:#dbeafe; --radius:14px;
-  --shadow:0 4px 20px rgba(0,0,0,.06);
+  --bg:#f2f4f2; --surface:#ffffff; --surface2:#e9ede9; --ink:#1b2420; --muted:#5f6f65; --line:#d9ded9;
+  --green:#177245; --green-soft:#dff3e4; --red:#c0272d; --red-soft:#fde3e3;
+  --amber:#b45309; --amber-soft:#fdf0d5; --blue:#1d4ed8; --blue-soft:#dbeafe;
+  --radius:14px; --bottom-padding:6px;
+  --shadow:0 2px 10px rgba(0,0,0,.05);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#121613; --surface:#1c221e; --surface2:#242c27; --ink:#e8ede9; --muted:#9aaba0; --line:#333d36; --green:#4ade80; --green2:#14532d; --amber-bg:#451a03; --red-bg:#450a0a; --blue-bg:#172554; --shadow:0 4px 20px rgba(0,0,0,.3); }
+  :root{ --bg:#121613; --surface:#1c221e; --surface2:#242c27; --ink:#e8ede9; --muted:#9aaba0; --line:#333d36;
+    --green:#4ade80; --green-soft:#14532d; --red-soft:#450a0a; --amber-soft:#451a03; --blue-soft:#172554; --shadow:0 2px 10px rgba(0,0,0,.3); }
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:36px}
-button{font:inherit;cursor:pointer}
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;color:inherit}
 input,select,textarea{font:inherit;color:var(--ink)}
-a{color:var(--green)}
-.wrap{max-width:1120px;margin:0 auto;padding:16px 16px 48px}
-.hero{padding:20px 0 8px}
-.hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(26px,5vw,40px);line-height:1.2;margin:0 0 8px;letter-spacing:.02em}
-.hero p{margin:0;color:var(--muted);max-width:680px;font-size:15px}
-.filebar{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
-.filebar h2{font-size:14px;margin:0 0 4px}
-.filebar p{font-size:13px;color:var(--muted);margin:0 0 12px}
-.file-actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding)))}
+
+/* 上部：ファイル操作 */
+.topbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.title-row{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.title-row h1{font-size:19px;margin:0;font-weight:900}
+.title-row .ver{font-size:12px;color:var(--muted)}
+.file-actions{display:flex;gap:8px}
+.file-actions .btn{flex:1;justify-content:center}
+.file-status{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.file-status.unsaved{color:var(--amber);font-weight:700}
+
+/* ボタン */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:48px}
 .btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
 @media (prefers-color-scheme: dark){ .btn.primary{color:#052e16} }
 .btn.danger{color:var(--red)}
-.btn.small{padding:4px 12px;min-height:36px;font-size:13px}
+.btn.small{min-height:40px;padding:6px 12px;font-size:13px;border-radius:10px}
+.btn.big{width:100%;justify-content:center;font-size:17px;min-height:56px;border-radius:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.file-status{font-size:13px;margin-top:10px;padding:8px 10px;background:var(--surface2);border-radius:8px}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-top:16px;align-items:start}
-@media(max-width:760px){.layout{grid-template-columns:1fr}}
+
+/* 教科チップ */
+.subjbar{margin:14px 0 4px}
+.subj-chips{display:flex;flex-wrap:wrap;gap:8px}
+.schip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;min-height:48px}
+.schip.active{background:var(--green);color:#fff;border-color:var(--green)}
+@media (prefers-color-scheme: dark){ .schip.active{color:#052e16} }
+.schip.add{border-style:dashed;color:var(--muted);background:transparent}
+.subj-add{display:flex;gap:8px;margin-top:10px}
+.subj-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);min-height:48px}
+
+/* 画面共通 */
+section.screen{margin-top:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
-.card h2{font-size:16px;margin:0 0 4px}
-.card h3{font-size:15px;margin:16px 0 8px}
+.card h2{font-size:16px;margin:0 0 10px}
 .sub{font-size:13px;color:var(--muted);margin:0 0 12px}
-.folder-list{display:flex;flex-direction:column;gap:8px}
-.folder{position:relative;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:12px 12px 10px 14px}
-.folder::before{content:"";position:absolute;top:-1px;left:12px;width:44px;height:8px;background:var(--folder);border:1px solid var(--folder-dark);border-bottom:none;border-radius:6px 10px 0 0;transform:translateY(-6px)}
-.folder{margin-top:8px}
-.folder.active{outline:2px solid var(--green);background:var(--surface)}
-.folder .fname{font-weight:900;font-size:15px;display:block}
-.folder .fmeta{font-size:12px;color:var(--muted);display:block}
-.folder .del{position:absolute;top:8px;right:8px;background:none;border:none;font-size:12px;color:var(--muted);min-height:36px;min-width:36px}
-.add-row{display:flex;gap:8px;margin-top:12px}
-.add-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:40px}
-.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{background:var(--surface2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
-.badge{display:inline-block;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;letter-spacing:.03em}
+.hint{font-size:12.5px;color:var(--muted)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;background:var(--surface)}
+.empty .btn{margin-top:12px}
+
+/* 勉強カード */
+.study-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;box-shadow:var(--shadow)}
+.study-card .prog{font-size:13px;color:var(--muted);margin:0 0 10px}
+.study-card .sq{font-size:21px;font-weight:900;white-space:pre-wrap;line-height:1.55;text-align:left}
+.study-card .sq.center{text-align:center}
+.study-card .sa{font-size:18px;font-weight:700;margin-top:16px;padding:14px;background:var(--surface2);border-radius:12px;white-space:pre-wrap;text-align:left}
+.judge-row{display:flex;gap:10px;margin-top:16px}
+.judge-row .btn{flex:1;justify-content:center;min-height:56px;font-size:16px}
+.choice-btn{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;margin-bottom:10px;font-weight:500;font-size:16px;min-height:52px}
+.choice-btn.correct{border-color:var(--green);background:var(--green-soft)}
+.choice-btn.wrong{border-color:var(--red);background:var(--red-soft)}
+.feedback{font-weight:900;font-size:17px;margin:14px 0 4px;text-align:left}
+
+/* 一覧 */
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px}
 .badge.mada{background:var(--surface2);color:var(--muted)}
-.badge.perfect{background:var(--green2);color:var(--green)}
-.badge.miss{background:var(--red-bg);color:var(--red)}
-.badge.type{background:var(--blue-bg);color:var(--blue)}
-.pitem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.pitem .q{font-weight:700;white-space:pre-wrap}
-.pitem .a{font-size:14px;color:var(--muted);margin-top:4px;white-space:pre-wrap}
-.pitem .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
-.pitem .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.empty{border:1.5px dashed var(--line);border-radius:12px;padding:24px 16px;text-align:center;color:var(--muted);font-size:14px}
-label.flabel{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
-textarea,input[type="text"],select.sel{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface)}
-textarea{resize:vertical;min-height:56px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px}
+.badge.perfect{background:var(--green-soft);color:var(--green)}
+.badge.miss{background:var(--red-soft);color:var(--red)}
+.badge.type{background:var(--blue-soft);color:var(--blue)}
+.pitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.pitem .q{font-weight:700;white-space:pre-wrap;font-size:15.5px}
+.pitem .a{font-size:14px;color:var(--muted);margin-top:6px;white-space:pre-wrap}
+.pitem .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.pitem .row{display:flex;justify-content:flex-end;margin-top:8px}
+.count-line{font-size:13.5px;color:var(--muted);margin:2px 0 12px}
+
+/* フォーム */
+label.flabel{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+textarea,input[type="text"],select.sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);min-height:48px}
+textarea{resize:vertical;min-height:64px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-weight:700;min-height:48px;font-size:15px}
 .seg button.active{background:var(--green);color:#fff;border-color:var(--green)}
 @media (prefers-color-scheme: dark){ .seg button.active{color:#052e16} }
-.block{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--surface)}
-.block-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.block-head strong{font-size:14px}
 .choice-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .choice-row input[type="text"]{flex:1;min-width:0}
-.choice-row label{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:6px;min-height:36px;cursor:pointer}
-.hint{font-size:12px;color:var(--muted)}
-.study-card{border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;background:var(--surface2)}
-.study-card .sq{font-size:20px;font-weight:900;white-space:pre-wrap;line-height:1.5}
-.study-card .sa{font-size:17px;font-weight:700;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);white-space:pre-wrap}
-.choice-btn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-weight:500;min-height:48px}
-.choice-btn.correct{border-color:var(--green);background:var(--green2)}
-.choice-btn.wrong{border-color:var(--red);background:var(--red-bg)}
-.feedback{font-weight:900;font-size:16px;margin:10px 0}
-.timer-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-.timer-display{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.chart-wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.legend{list-style:none;margin:0;padding:0;font-size:14px}
-.legend li{display:flex;gap:8px;align-items:center;padding:4px 0}
-.dot{width:14px;height:14px;border-radius:4px;flex:none}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:12px;color:var(--muted)}
-details.pastebox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:6px;background:var(--surface)}
-details.pastebox summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0;min-height:36px}
-.paste-example{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre-wrap;margin:0 0 10px}
-details.jsonbox{margin-top:12px}
-details.jsonbox textarea{font-family:ui-monospace,monospace;font-size:12px;min-height:140px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:var(--shadow);display:none;z-index:50;max-width:92vw;text-align:center}
-.howto{font-size:13px;color:var(--muted)}
-.howto li{margin-bottom:4px}
-footer{margin-top:24px;font-size:12px;color:var(--muted)}
+.choice-row label{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:8px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
+.choice-row input[type="radio"]{width:20px;height:20px}
+details.pastebox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:12px 0;min-height:48px}
+.paste-example{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre-wrap;margin:0 0 10px}
+.block{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--surface2)}
+.block-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.block-head strong{font-size:14px}
+
+/* 教科の管理 */
+.manage-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.manage-row:last-child{border-bottom:none}
+.manage-row .mname{font-weight:700;flex:1;min-width:0}
+.manage-row .mmeta{font-size:12.5px;color:var(--muted)}
+
+/* 記録 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:var(--surface2);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
+
+/* 下部タブバー */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding))}
+.tabbar button{flex:1;background:none;border:none;padding:14px 4px 10px;font-weight:700;font-size:15.5px;color:var(--muted);min-height:58px}
+.tabbar button.active{color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding)));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:700;box-shadow:var(--shadow);display:none;z-index:50;max-width:92vw;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
-    <h1>勉強ノート — テキストファイル版</h1>
-    <p>教科ごとにフォルダのような空間を作って、単語帳・記述問題と選択式問題をためていく勉強サイトです。データはサーバーに置かず、<strong>JSONというテキストファイル</strong>に書き出して、自分のパソコンに置く形にしました。GitHub Pagesのような静かなページでもそのまま動きます。</p>
+
+  <header class="topbar">
+    <div class="title-row"><h1>勉強ノート</h1><span class="ver">テキストファイル版</span></div>
+    <div class="file-actions">
+      <button class="btn primary" id="btnExport">書き出す</button>
+      <label class="btn" for="fileImport" style="cursor:pointer;justify-content:center;flex:1">読み込む</label>
+      <input type="file" id="fileImport" accept=".json,.txt,application/json,text/plain" hidden>
+    </div>
+    <p class="file-status" id="fileStatus">データはこの端末の中だけにあります。終わったら「書き出す」でファイルに保存してください。</p>
+  </header>
+
+  <div class="subjbar">
+    <div class="subj-chips" id="subjChips"></div>
+    <div class="subj-add" id="subjAddRow" hidden>
+      <input type="text" id="newSubjectName" placeholder="教科名（例：英語）" aria-label="新しい教科名">
+      <button class="btn primary" id="btnAddSubject">追加</button>
+      <button class="btn" id="btnCancelSubject">やめる</button>
+    </div>
   </div>
 
-  <section class="filebar" aria-label="ファイル操作">
-    <h2>📄 データファイル（テキストファイルで持ち運ぶ）</h2>
-    <p>今のデータは、このタブを開いている間だけブラウザの中にあります。閉じる前に必ず書き出してください。別のパソコンでは、書き出したファイルを読み込めば続きから使えます。</p>
-    <div class="file-actions">
-      <button class="btn primary" id="btnExport">⬇ ファイルに書き出す（.json）</button>
-      <label class="btn" for="fileImport" style="cursor:pointer">⬆ ファイルを読み込む</label>
-      <input type="file" id="fileImport" accept=".json,.txt,application/json,text/plain" style="display:none">
-      <button class="btn" id="btnSample">サンプルで試す</button>
-      <button class="btn danger" id="btnClear">すべて消す</button>
-    </div>
-    <div class="file-status" id="fileStatus">まだファイルは読み込まれていません。教科を作るところから始めてください。</div>
-    <details class="jsonbox">
-      <summary style="cursor:pointer;font-weight:700;font-size:13px;padding:6px 0">中身をテキストで見る（これがそのままファイルになります）</summary>
-      <textarea id="jsonPreview" readonly aria-label="データのテキストプレビュー"></textarea>
-    </details>
-  </section>
+  <main>
+    <!-- 勉強 -->
+    <section class="screen" id="screen-study">
+      <div id="studyArea"></div>
+    </section>
 
-  <div class="layout">
-    <aside class="card" aria-label="教科一覧">
-      <h2>📁 教科フォルダ</h2>
-      <p class="sub">教科ごとに空間が分かれます。選んだ教科の問題だけが右側に出ます。</p>
-      <div class="folder-list" id="folderList"></div>
-      <div class="add-row">
-        <input type="text" id="newSubjectName" placeholder="新しい教科名（例：英語）" aria-label="新しい教科名">
-        <button class="btn primary" id="btnAddSubject">追加</button>
-      </div>
-      <h3>使い方</h3>
-      <ul class="howto">
-        <li>教科を作る → 問題を作る → 勉強する、の順です。</li>
-        <li>勉強時間は「勉強する」画面のタイマーで自動で教科ごとに貯まります。</li>
-        <li>終わったら上のボタンでファイルに書き出すのを忘れずに。</li>
-      </ul>
-    </aside>
+    <!-- 一覧 -->
+    <section class="screen" id="screen-list" hidden>
+      <p class="count-line" id="listCount"></p>
+      <div id="problemList"></div>
+    </section>
 
-    <main>
-      <section class="card" id="mainCard">
-        <h2 id="currentSubjectTitle">教科を選んでください</h2>
-        <div class="chips" id="subjectChips"></div>
-        <div class="tabs" role="tablist" aria-label="画面切り替え">
-          <button class="tab active" data-tab="list">問題一覧</button>
-          <button class="tab" data-tab="create">問題を作る</button>
-          <button class="tab" data-tab="study">勉強する</button>
-          <button class="tab" data-tab="stats">記録・円グラフ</button>
-        </div>
-
-        <!-- 一覧 -->
-        <div id="panel-list">
-          <div id="problemList"></div>
-        </div>
-
-        <!-- 作成 -->
-        <div id="panel-create" hidden>
-          <p class="sub">形式は前回の選択を引き継ぎます。「もう1問追加」で複数問まとめて作れます。</p>
-
-          <details class="pastebox" id="pasteBox">
-            <summary>📋 まとめて貼り付けで追加</summary>
-            <p class="hint" style="margin:8px 0">「問題」と「答え」を番号つきで貼ると、自動で読み取ります。選択肢は、問題の下に「選択肢：…」と書くか、<code>A. 東京</code> や <code>1. 東京</code> のような行を並べてもOKです。答えは選択肢そのもの・番号・記号のどれでも読み取ります。解析結果は追加前に直せます。</p>
-            <pre class="paste-example">問題
+    <!-- 追加 -->
+    <section class="screen" id="screen-add" hidden>
+      <details class="pastebox" id="pasteBox">
+        <summary>まとめて貼り付けで追加</summary>
+        <p class="hint" style="margin:4px 0 10px">「問題」と「答え」を番号つきで貼ると自動で読み取ります。選択肢は問題の下に「選択肢：…」と書くか、<code>A. 東京</code> のような行を並べてもOKです。</p>
+        <pre class="paste-example">問題
 1. 日本の首都は？
 選択肢：東京、大阪、京都
 2. りんごは英語で？
 答え
 1. 東京
 2. apple</pre>
-            <textarea id="pasteInput" rows="8" placeholder="ここに「問題」と「答え」の文章を貼り付けてください" aria-label="貼り付け欄"></textarea>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <button class="btn primary" id="btnParsePaste" type="button">🔍 解析する</button>
-              <button class="btn" id="btnClearPaste" type="button">貼り付け欄を消す</button>
-            </div>
-            <p class="hint" id="pasteMsg" role="status" style="margin-top:8px"></p>
-            <div id="pastePreview"></div>
-            <div id="pasteAddRow" hidden style="margin-top:10px">
-              <button class="btn primary" id="btnAddParsed" type="button">この内容でまとめて追加する</button>
-              <span class="hint">不要な問題は「外す」で除けます。追加先は今選んでいる教科です。</span>
-            </div>
-          </details>
-
-          <h3 style="margin:14px 0 8px">1問ずつ作る</h3>
-          <div id="blocks"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-            <button class="btn" id="btnAddBlock">＋ もう1問追加</button>
-            <button class="btn primary" id="btnSaveProblems">まとめて保存する</button>
-          </div>
-          <p class="hint" id="createMsg" role="status"></p>
+        <textarea id="pasteInput" rows="7" placeholder="ここに文章を貼り付けてください" aria-label="貼り付け欄"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn primary" id="btnParsePaste" type="button" style="flex:1;justify-content:center">解析する</button>
+          <button class="btn" id="btnClearPaste" type="button">消す</button>
         </div>
-
-        <!-- 勉強 -->
-        <div id="panel-study" hidden>
-          <div class="timer-box">
-            <div>
-              <div style="font-size:12px;font-weight:700;color:var(--muted)">勉強タイマー（この教科）</div>
-              <div class="timer-display" id="timerDisplay">00:00</div>
-            </div>
-            <button class="btn primary" id="btnTimerToggle">▶ スタート</button>
-            <span class="hint">止めると時間が記録に足されます。問題を解いている間も測れます。</span>
-          </div>
-          <div id="studyArea"></div>
+        <p class="hint" id="pasteMsg" role="status" style="margin-top:8px"></p>
+        <div id="pastePreview"></div>
+        <div id="pasteAddRow" hidden style="margin-top:10px">
+          <button class="btn primary big" id="btnAddParsed" type="button">この内容でまとめて追加する</button>
+          <p class="hint" style="margin-top:6px">不要な問題は「外す」で除けます。追加先は今選んでいる教科です。</p>
         </div>
+      </details>
 
-        <!-- 記録 -->
-        <div id="panel-stats" hidden>
-          <h3 style="margin-top:0">教科ごとの勉強時間</h3>
-          <div class="chart-wrap">
-            <div id="pieWrap"></div>
-            <ul class="legend" id="pieLegend"></ul>
-          </div>
-          <h3>内訳</h3>
-          <div id="statsTable"></div>
-          <h3>問題のでき具合</h3>
-          <div id="statusSummary"></div>
+      <div class="card">
+        <h2>1問ずつ追加</h2>
+        <div class="seg" id="formSeg">
+          <button type="button" data-ftype="flashcard">単語帳・記述</button>
+          <button type="button" data-ftype="choice">選択式</button>
         </div>
-      </section>
-    </main>
-  </div>
+        <label class="flabel" for="fQuestion">問題文</label>
+        <textarea id="fQuestion" placeholder="例：apple の意味は？"></textarea>
+        <div id="fFlashWrap">
+          <label class="flabel" for="fAnswer">答え</label>
+          <input type="text" id="fAnswer" placeholder="例：りんご">
+        </div>
+        <div id="fChoiceWrap" hidden>
+          <label class="flabel" for="fCount">選択肢の数</label>
+          <select class="sel" id="fCount" style="max-width:150px"></select>
+          <label class="flabel">選択肢（正解にチェック）</label>
+          <div id="fChoices"></div>
+        </div>
+        <button class="btn primary big" id="btnSaveOne" type="button" style="margin-top:16px">追加する</button>
+        <p class="hint" id="createMsg" role="status" style="margin-top:8px"></p>
+      </div>
 
-  <footer>判定のルール：まだ一度も解いていない問題は「まだ」、解いた結果を累計して正解のほうが多ければ「完璧」、そうでなければ「ミス」になります。</footer>
+      <div class="card" style="margin-top:14px">
+        <h2>教科の管理</h2>
+        <div id="subjectManage"></div>
+      </div>
+    </section>
+
+    <!-- 記録 -->
+    <section class="screen" id="screen-stats" hidden>
+      <div class="card">
+        <h2>問題のでき具合</h2>
+        <div id="statusSummary"></div>
+        <p class="hint">「完璧」は解いた結果の累計で正解が過半数の問題、「ミス」はそうでない問題です。</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>その他</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btnSample">サンプルで試す</button>
+          <button class="btn danger" id="btnClear">すべて消す</button>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
+
+<nav class="tabbar" aria-label="画面切り替え">
+  <button data-screen="study" class="active">勉強</button>
+  <button data-screen="list">一覧</button>
+  <button data-screen="add">追加</button>
+  <button data-screen="stats">記録</button>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-var COLORS = ["#166534","#d97706","#2563eb","#dc2626","#7c3aed","#0891b2","#db2777","#65a30d","#475569","#b45309"];
-var state = { version: 1, subjects: [], problems: [], studySeconds: {} };
+var state = { version: 1, subjects: [], problems: [] };
 var selectedSubjectId = null;
-var lastType = "flashcard";      // 前回の形式を引き継ぐ
-var lastChoiceCount = 4;         // 前回の選択肢数を引き継ぐ
+var currentScreen = "study";
+var lastType = "flashcard";
+var lastChoiceCount = 4;
 var dirty = false;
 
-var studyQueue = [], studyIndex = 0, studyAnswered = false, studyFlipped = false;
-var timerRunning = false, timerStart = 0, timerElapsedBase = 0, timerSubjectId = null, timerInt = null;
+var studyQueue = [], studyIndex = 0, studyAnswered = false;
 
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function fmtTime(sec){ sec = Math.round(sec||0); var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60; if(h>0) return h + "時間" + m + "分"; if(m>0) return m + "分" + s + "秒"; return s + "秒"; }
-function fmtClock(sec){ sec = Math.floor(sec||0); var m = Math.floor(sec/60), s = sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
 function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; setTimeout(function(){ t.style.display="none"; }, 2600); }
 function problemsOf(sid){ return state.problems.filter(function(p){ return p.subjectId===sid; }); }
 function statusOf(p){ if(!p.attempts) return "mada"; return (p.correct*2 > p.attempts) ? "perfect" : "miss"; }
 function statusLabel(st){ return st==="perfect" ? "完璧" : st==="miss" ? "ミス" : "まだ"; }
-function markDirty(msg){ dirty = true; renderJsonPreview(); if(msg) document.getElementById("fileStatus").textContent = msg; }
+function setStatus(msg, unsaved){
+  var el = document.getElementById("fileStatus");
+  el.textContent = msg;
+  el.classList.toggle("unsaved", !!unsaved);
+}
+function markDirty(){
+  dirty = true;
+  setStatus("変更があります。終わる前に「書き出す」でファイルに保存してください。", true);
+}
+function currentSubject(){ return state.subjects.find(function(x){ return x.id===selectedSubjectId; }) || null; }
+
+/* ---------- 画面切り替え ---------- */
+function showScreen(k){
+  currentScreen = k;
+  document.querySelectorAll(".tabbar button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-screen")===k); });
+  ["study","list","add","stats"].forEach(function(s){ document.getElementById("screen-"+s).hidden = (s!==k); });
+  if(k==="study") renderStudy();
+  if(k==="list") renderList();
+  if(k==="stats") renderStats();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabbar button").forEach(function(b){
+  b.addEventListener("click", function(){ showScreen(b.getAttribute("data-screen")); });
+});
 
 /* ---------- 教科 ---------- */
 function renderSubjects(){
-  var list = document.getElementById("folderList");
-  if(!state.subjects.length){ list.innerHTML = '<div class="empty">まだ教科がありません。<br>下の欄から最初の教科を作ってください。</div>'; return; }
-  list.innerHTML = state.subjects.map(function(s){
-    var ps = problemsOf(s.id);
-    var perfect = ps.filter(function(p){ return statusOf(p)==="perfect"; }).length;
-    return '<button class="folder' + (s.id===selectedSubjectId?" active":"") + '" data-subject="' + s.id + '">' +
-      '<span class="fname">' + esc(s.name) + '</span>' +
-      '<span class="fmeta">' + ps.length + '問 ・ 完璧 ' + perfect + '問 ・ ' + fmtTime(state.studySeconds[s.id]||0) + '</span>' +
-      '<span class="del" data-del-subject="' + s.id + '" title="教科を削除" role="button" aria-label="教科を削除">✕</span></button>';
+  var box = document.getElementById("subjChips");
+  var html = state.subjects.map(function(s){
+    return '<button class="schip' + (s.id===selectedSubjectId?" active":"") + '" data-subject="' + s.id + '">' + esc(s.name) + '</button>';
   }).join("");
-  list.querySelectorAll("[data-subject]").forEach(function(el){
-    el.addEventListener("click", function(e){
-      var del = e.target.closest("[data-del-subject]");
-      if(del){ e.stopPropagation(); deleteSubject(del.getAttribute("data-del-subject")); return; }
-      selectSubject(el.getAttribute("data-subject"));
-    });
+  html += '<button class="schip add" id="chipAddSubject">＋ 教科を追加</button>';
+  box.innerHTML = html;
+  box.querySelectorAll("[data-subject]").forEach(function(el){
+    el.addEventListener("click", function(){ selectSubject(el.getAttribute("data-subject")); });
+  });
+  document.getElementById("chipAddSubject").addEventListener("click", function(){
+    document.getElementById("subjAddRow").hidden = false;
+    document.getElementById("newSubjectName").focus();
+  });
+  renderSubjectManage();
+}
+function renderSubjectManage(){
+  var box = document.getElementById("subjectManage");
+  if(!state.subjects.length){ box.innerHTML = '<p class="hint" style="margin:0">まだ教科がありません。上の「＋ 教科を追加」から作ってください。</p>'; return; }
+  box.innerHTML = state.subjects.map(function(s){
+    return '<div class="manage-row"><span class="mname">' + esc(s.name) + '</span><span class="mmeta">' + problemsOf(s.id).length + '問</span><button class="btn small danger" data-del-subject="' + s.id + '">削除</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-del-subject]").forEach(function(b){
+    b.addEventListener("click", function(){ deleteSubject(b.getAttribute("data-del-subject")); });
   });
 }
-function selectSubject(id){ selectedSubjectId = id; studyQueue = []; studyIndex = 0; renderAll(); }
+function selectSubject(id){
+  selectedSubjectId = id; studyQueue = []; studyIndex = 0;
+  renderSubjects(); renderList();
+  if(currentScreen==="study") renderStudy();
+}
 function deleteSubject(id){
   var s = state.subjects.find(function(x){ return x.id===id; });
   state.subjects = state.subjects.filter(function(x){ return x.id!==id; });
   state.problems = state.problems.filter(function(p){ return p.subjectId!==id; });
-  delete state.studySeconds[id];
   if(selectedSubjectId===id) selectedSubjectId = state.subjects.length ? state.subjects[0].id : null;
-  markDirty("教科「" + (s?s.name:"") + "」を削除しました。ファイルへの書き出しを忘れずに。");
-  toast("教科を削除しました"); renderAll();
+  markDirty(); toast("教科「" + (s?s.name:"") + "」を削除しました"); renderAll();
+  if(currentScreen==="study") renderStudy();
 }
 document.getElementById("btnAddSubject").addEventListener("click", function(){
   var inp = document.getElementById("newSubjectName"); var name = inp.value.trim();
   if(!name){ toast("教科名を入力してください"); return; }
   var s = { id: uid(), name: name };
-  state.subjects.push(s); state.studySeconds[s.id] = state.studySeconds[s.id] || 0;
+  state.subjects.push(s);
   selectedSubjectId = s.id; inp.value = "";
-  markDirty("教科「" + name + "」を追加しました。まだファイルには保存されていません。");
-  toast("教科を追加しました"); renderAll();
+  document.getElementById("subjAddRow").hidden = true;
+  markDirty(); toast("教科を追加しました"); renderAll();
+  if(currentScreen==="study") renderStudy();
+});
+document.getElementById("btnCancelSubject").addEventListener("click", function(){
+  document.getElementById("subjAddRow").hidden = true;
+  document.getElementById("newSubjectName").value = "";
 });
 document.getElementById("newSubjectName").addEventListener("keydown", function(e){ if(e.key==="Enter") document.getElementById("btnAddSubject").click(); });
 
-/* ---------- タブ ---------- */
-document.querySelectorAll(".tab").forEach(function(t){
-  t.addEventListener("click", function(){
-    document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("active"); });
-    t.classList.add("active");
-    ["list","create","study","stats"].forEach(function(k){ document.getElementById("panel-"+k).hidden = (k !== t.getAttribute("data-tab")); });
-    if(t.getAttribute("data-tab")==="study") renderStudy();
-    if(t.getAttribute("data-tab")==="stats") renderStats();
-  });
-});
-function showTab(k){ document.querySelector('.tab[data-tab="'+k+'"]').click(); }
-
 /* ---------- 一覧 ---------- */
-function renderMain(){
-  var title = document.getElementById("currentSubjectTitle");
-  var chips = document.getElementById("subjectChips");
-  var s = state.subjects.find(function(x){ return x.id===selectedSubjectId; });
-  if(!s){ title.textContent = "教科を選んでください"; chips.innerHTML = ""; document.getElementById("problemList").innerHTML = '<div class="empty">左のフォルダから教科を選ぶか、新しく作ってください。</div>'; return; }
+function renderList(){
+  var countEl = document.getElementById("listCount");
+  var list = document.getElementById("problemList");
+  var s = currentSubject();
+  if(!s){ countEl.textContent = ""; list.innerHTML = '<div class="empty">教科がありません。<br>上の「＋ 教科を追加」から作ってください。</div>'; return; }
   var ps = problemsOf(s.id);
   var c = { mada:0, perfect:0, miss:0 };
   ps.forEach(function(p){ c[statusOf(p)]++; });
-  title.textContent = "📁 " + s.name;
-  chips.innerHTML = '<span class="chip">全' + ps.length + '問</span><span class="chip">まだ ' + c.mada + '</span><span class="chip">完璧 ' + c.perfect + '</span><span class="chip">ミス ' + c.miss + '</span><span class="chip">勉強時間 ' + fmtTime(state.studySeconds[s.id]||0) + '</span>';
-  var list = document.getElementById("problemList");
-  if(!ps.length){ list.innerHTML = '<div class="empty">この教科にはまだ問題がありません。<br>「問題を作る」タブから追加してください。</div>'; return; }
+  countEl.textContent = s.name + "：全" + ps.length + "問（まだ " + c.mada + " ・ 完璧 " + c.perfect + " ・ ミス " + c.miss + "）";
+  if(!ps.length){ list.innerHTML = '<div class="empty">この教科にはまだ問題がありません。<br><button class="btn primary" onclick="showScreen(\'add\')">問題を追加する</button></div>'; return; }
   list.innerHTML = ps.map(function(p){
     var st = statusOf(p);
     var detail = "";
     if(p.type==="choice"){ detail = p.choices.map(function(ch,i){ return (i===p.correctIndex ? "◎ " : "・ ") + esc(ch); }).join("<br>"); }
     else { detail = "答え：" + esc(p.answer); }
-    return '<div class="pitem"><div class="meta"><span class="badge type">' + (p.type==="choice"?"選択式":"単語帳・記述") + '</span><span class="badge ' + st + '">' + statusLabel(st) + '</span><span class="hint">' + (p.attempts? ("解いた回数 " + p.attempts + " ・ 正解 " + p.correct) : "未挑戦") + '</span></div>' +
+    return '<div class="pitem"><div class="meta"><span class="badge type">' + (p.type==="choice"?"選択式":"単語帳・記述") + '</span><span class="badge ' + st + '">' + statusLabel(st) + '</span><span class="hint">' + (p.attempts? ("解いた " + p.attempts + "回 ・ 正解 " + p.correct) : "未挑戦") + '</span></div>' +
       '<div class="q">' + esc(p.question) + '</div><div class="a">' + detail + '</div>' +
       '<div class="row"><button class="btn small danger" data-del-problem="' + p.id + '">削除</button></div></div>';
   }).join("");
   list.querySelectorAll("[data-del-problem]").forEach(function(b){
     b.addEventListener("click", function(){
       state.problems = state.problems.filter(function(p){ return p.id !== b.getAttribute("data-del-problem"); });
-      markDirty("問題を削除しました。ファイルへの書き出しを忘れずに。"); renderAll();
+      markDirty(); renderAll();
     });
   });
 }
 
-/* ---------- 問題作成（複数ブロック） ---------- */
-function createBlock(){
-  var wrap = document.createElement("div"); wrap.className = "block";
-  var num = document.querySelectorAll("#blocks .block").length + 1;
-  wrap.innerHTML =
-    '<div class="block-head"><strong>問題 ' + num + '</strong><button class="btn small danger" type="button" data-remove-block>この問題を外す</button></div>' +
-    '<label class="flabel">形式（前回の選択を引き継いでいます）</label>' +
-    '<div class="seg" data-seg><button type="button" data-type="flashcard">単語帳・記述</button><button type="button" data-type="choice">選択式</button></div>' +
-    '<label class="flabel">問題文</label><textarea data-q placeholder="例：apple の意味は？ / 次のうち正しいものは？"></textarea>' +
-    '<div data-flash><label class="flabel">答え</label><input type="text" data-answer placeholder="例：りんご"></div>' +
-    '<div data-choice hidden>' +
-      '<label class="flabel">選択肢の数</label>' +
-      '<select class="sel" data-count style="max-width:160px">' + [2,3,4,5,6,7,8].map(function(n){ return '<option value="'+n+'">' + n + '個</option>'; }).join("") + '</select>' +
-      '<label class="flabel">選択肢（正解にチェックを入れてください）</label><div data-choices></div>' +
-    '</div>';
-  wrap.querySelector('[data-count]').value = String(lastChoiceCount);
-  setBlockType(wrap, lastType);
-  wrap.querySelectorAll("[data-seg] button").forEach(function(b){
-    b.addEventListener("click", function(){ setBlockType(wrap, b.getAttribute("data-type")); });
-  });
-  wrap.querySelector("[data-count]").addEventListener("change", function(){ buildChoices(wrap); });
-  wrap.querySelector("[data-remove-block]").addEventListener("click", function(){
-    if(document.querySelectorAll("#blocks .block").length <= 1){ toast("最低1問は残してください"); return; }
-    wrap.remove(); renumberBlocks();
-  });
-  buildChoices(wrap);
-  return wrap;
+/* ---------- 1問ずつ追加 ---------- */
+var countSel = document.getElementById("fCount");
+countSel.innerHTML = [2,3,4,5,6,7,8].map(function(n){ return '<option value="'+n+'">' + n + '個</option>'; }).join("");
+countSel.value = String(lastChoiceCount);
+function setFormType(type){
+  lastType = type;
+  document.querySelectorAll("#formSeg button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ftype")===type); });
+  document.getElementById("fFlashWrap").hidden = (type!=="flashcard");
+  document.getElementById("fChoiceWrap").hidden = (type!=="choice");
 }
-function renumberBlocks(){ document.querySelectorAll("#blocks .block").forEach(function(b,i){ b.querySelector(".block-head strong").textContent = "問題 " + (i+1); }); }
-function setBlockType(wrap, type){
-  wrap.setAttribute("data-btype", type);
-  wrap.querySelectorAll("[data-seg] button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-type")===type); });
-  wrap.querySelector("[data-flash]").hidden = (type!=="flashcard");
-  wrap.querySelector("[data-choice]").hidden = (type!=="choice");
-}
-function buildChoices(wrap){
-  var n = parseInt(wrap.querySelector("[data-count]").value, 10) || 4;
-  var box = wrap.querySelector("[data-choices]");
+document.querySelectorAll("#formSeg button").forEach(function(b){
+  b.addEventListener("click", function(){ setFormType(b.getAttribute("data-ftype")); });
+});
+function buildFormChoices(){
+  var n = parseInt(countSel.value, 10) || 4;
+  var box = document.getElementById("fChoices");
   var prev = [];
   box.querySelectorAll('input[type="text"]').forEach(function(i){ prev.push(i.value); });
   var prevCorrect = 0;
   box.querySelectorAll('input[type="radio"]').forEach(function(r,i){ if(r.checked) prevCorrect = i; });
-  var name = "correct-" + uid();
   box.innerHTML = "";
   for(var i=0;i<n;i++){
     var row = document.createElement("div"); row.className = "choice-row";
-    row.innerHTML = '<label><input type="radio" name="' + name + '"' + (i===Math.min(prevCorrect,n-1)?" checked":"") + '> 正解</label><input type="text" placeholder="選択肢 ' + (i+1) + '" value="' + esc(prev[i]||"") + '">';
+    row.innerHTML = '<label><input type="radio" name="fcorrect"' + (i===Math.min(prevCorrect,n-1)?" checked":"") + '> 正解</label><input type="text" placeholder="選択肢 ' + (i+1) + '" value="' + esc(prev[i]||"") + '">';
     box.appendChild(row);
   }
 }
-document.getElementById("btnAddBlock").addEventListener("click", function(){
-  document.getElementById("blocks").appendChild(createBlock()); renumberBlocks();
-});
-document.getElementById("btnSaveProblems").addEventListener("click", function(){
-  if(!selectedSubjectId){ toast("先に教科を選んでください"); return; }
-  var blocks = document.querySelectorAll("#blocks .block");
-  var added = 0, errors = [];
-  blocks.forEach(function(wrap, idx){
-    var type = wrap.getAttribute("data-btype");
-    var q = wrap.querySelector("[data-q]").value.trim();
-    lastType = type;
-    if(type==="flashcard"){
-      var a = wrap.querySelector("[data-answer]").value.trim();
-      if(!q || !a){ errors.push("問題" + (idx+1)); return; }
-      state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "flashcard", question: q, answer: a, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
-      added++;
-    } else {
-      var countSel = wrap.querySelector("[data-count]"); lastChoiceCount = parseInt(countSel.value,10);
-      var rows = wrap.querySelectorAll("[data-choices] .choice-row");
-      var choices = [], ci = -1;
-      rows.forEach(function(r,i){ choices.push(r.querySelector('input[type="text"]').value.trim()); if(r.querySelector('input[type="radio"]').checked) ci = i; });
-      if(!q || choices.some(function(c){ return !c; }) || ci<0){ errors.push("問題" + (idx+1)); return; }
-      state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "choice", question: q, answer: choices[ci], choices: choices, correctIndex: ci, attempts: 0, correct: 0 });
-      added++;
-    }
-  });
+countSel.addEventListener("change", function(){ lastChoiceCount = parseInt(countSel.value,10); buildFormChoices(); });
+setFormType(lastType);
+buildFormChoices();
+document.getElementById("btnSaveOne").addEventListener("click", function(){
   var msg = document.getElementById("createMsg");
-  if(added){ markDirty(added + "問を追加しました。ファイルへの書き出しを忘れずに。"); }
-  msg.textContent = (added ? added + "問を保存しました。" : "") + (errors.length ? " 入力が足りないものがあります：" + errors.join("、") : "");
-  if(added){
-    document.getElementById("blocks").innerHTML = "";
-    document.getElementById("blocks").appendChild(createBlock());
-    toast(added + "問を追加しました"); renderAll(); showTab("list");
+  if(!selectedSubjectId){ toast("先に教科を選んでください"); return; }
+  var q = document.getElementById("fQuestion").value.trim();
+  if(lastType==="flashcard"){
+    var a = document.getElementById("fAnswer").value.trim();
+    if(!q || !a){ msg.textContent = "問題文と答えの両方を入力してください。"; return; }
+    state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "flashcard", question: q, answer: a, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
+  } else {
+    var rows = document.querySelectorAll("#fChoices .choice-row");
+    var choices = [], ci = -1;
+    rows.forEach(function(r,i){ choices.push(r.querySelector('input[type="text"]').value.trim()); if(r.querySelector('input[type="radio"]').checked) ci = i; });
+    if(!q || choices.some(function(c){ return !c; }) || ci<0){ msg.textContent = "問題文と選択肢をすべて入力し、正解にチェックを入れてください。"; return; }
+    state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "choice", question: q, answer: choices[ci], choices: choices, correctIndex: ci, attempts: 0, correct: 0 });
   }
+  document.getElementById("fQuestion").value = "";
+  document.getElementById("fAnswer").value = "";
+  document.querySelectorAll("#fChoices input[type='text']").forEach(function(i){ i.value = ""; });
+  markDirty();
+  msg.textContent = "追加しました。この教科は全" + problemsOf(selectedSubjectId).length + "問です。続けて追加できます。";
+  toast("問題を追加しました");
+  renderSubjects(); renderList();
 });
 
 /* ---------- まとめて貼り付け解析 ---------- */
@@ -448,7 +439,6 @@ function extractNumbered(lines){
   lines.forEach(function(line){
     var m = line.match(re);
     if(m && line.trim().length){
-      // 番号のあとが空でない、または行全体が番号始まりなら新しい項目
       cur = { num: parseInt(m[1],10), text: (m[2]||"").trim() };
       items.push(cur);
     } else if(cur){
@@ -458,7 +448,6 @@ function extractNumbered(lines){
       cur = items[items.length-1];
     }
   });
-  // 番号付きが1つもなければ、各行を1項目にする
   var hasNum = items.some(function(it){ return it.num != null; });
   if(!hasNum){
     return lines.filter(function(l){ return l.trim(); }).map(function(l){ return { num: null, text: l.trim() }; });
@@ -468,7 +457,6 @@ function extractNumbered(lines){
 var CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 var KANA_MARKERS = "アイウエオカキクケコサシスセソ";
 function choiceMarker(line){
-  // 「A. 東京」「ア. 東京」「① 東京」「1. 東京」のような選択肢行を判定する
   var m;
   m = line.match(/^\s*([A-Ha-h])[\.．、\)）:：]\s*(.+)$/);
   if(m) return { kind: "alpha", idx: m[1].toLowerCase().charCodeAt(0) - 97, text: m[2].trim() };
@@ -481,12 +469,11 @@ function choiceMarker(line){
   return null;
 }
 function resolveAnswerIndex(ans, choices){
-  // 答え（選択肢そのもの／番号／A・B／ア・イ／① など）から正解の位置を特定する
   ans = String(ans == null ? "" : ans).trim();
   if(!ans) return -1;
   var ci = choices.indexOf(ans);
   if(ci >= 0) return ci;
-  var mk = choiceMarker(ans); // 「A. 東京」のようにマーカー付きで答えている場合
+  var mk = choiceMarker(ans);
   if(mk && mk.idx >= 0 && mk.idx < choices.length && choices[mk.idx] === mk.text) return mk.idx;
   var bare = ans.replace(/[\.．、\)）:：]$/, "");
   if(/^[A-Ha-h]$/.test(bare)){ var i = bare.toLowerCase().charCodeAt(0) - 97; if(i < choices.length) return i; }
@@ -497,7 +484,6 @@ function resolveAnswerIndex(ans, choices){
 }
 function parseChoiceFromQuestion(qText, answerText){
   var lines = String(qText || "").split("\n");
-  // 1) 「選択肢：A、B、C」の行
   var choiceLineIdx = -1, choices = null;
   for(var i=0;i<lines.length;i++){
     var m = lines[i].match(/^\s*選択肢\s*[:：]\s*(.+)$/);
@@ -512,7 +498,6 @@ function parseChoiceFromQuestion(qText, answerText){
     var ci1 = resolveAnswerIndex(answerText, choices);
     if(question1 && ci1 >= 0) return { type: "choice", question: question1, answer: choices[ci1], choices: choices, correctIndex: ci1 };
   }
-  // 2) 問題文の末尾に並んだマーカー付きの行（A. / ア. / ① / 1. など）を選択肢として読む
   var run = [], kind = null;
   for(var j=lines.length-1;j>=0;j--){
     var mk = choiceMarker(lines[j]);
@@ -531,7 +516,7 @@ function parseChoiceFromQuestion(qText, answerText){
       if(ci2 >= 0) return { type: "choice", question: qPart, answer: chs[ci2], choices: chs, correctIndex: ci2 };
     }
   }
-  return null; // 正解が特定できないものは記述として扱う
+  return null;
 }
 function parsePastedText(raw){
   var text = String(raw||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
@@ -546,10 +531,7 @@ function parsePastedText(raw){
   if(aHeaderIdx >= 0){
     var qLines = lines.slice(qHeaderIdx >= 0 ? qHeaderIdx+1 : 0, aHeaderIdx);
     var aLines = lines.slice(aHeaderIdx+1);
-    // 答え側にさらに「問題」見出しが繰り返されるような混在は無視し、素直に対応させる
     var qs = extractNumbered(qLines);
-    // 番号が1に戻って続く項目は、直前の問題の選択肢とみなして問題文にくっつける
-    // 例）1. 日本の首都は？ / 1. 東京 / 2. 大阪 / 2. 次の問題…
     var mergedQs = [], subTarget = -1, subNext = 0;
     qs.forEach(function(q){
       if(subTarget >= 0 && q.num === subNext){ mergedQs[subTarget].text += "\n" + q.num + ". " + q.text; subNext++; return; }
@@ -562,22 +544,18 @@ function parsePastedText(raw){
     var as = extractNumbered(aLines);
     var aByNum = {};
     as.forEach(function(a){ if(a.num != null && !(a.num in aByNum)) aByNum[a.num] = a.text; });
-    var usedNums = {};
     qs.forEach(function(q, idx){
       var ans = "";
-      if(q.num != null && (q.num in aByNum)){ ans = aByNum[q.num]; usedNums[q.num] = true; }
+      if(q.num != null && (q.num in aByNum)){ ans = aByNum[q.num]; }
       else if(as[idx]) ans = as[idx].text;
       pairs.push({ question: q.text.trim(), answer: String(ans||"").trim() });
     });
-    // 問題側に番号がない答えだけ余った場合は順番で補う（すでに idx 対応済みなら何もしない）
   } else {
-    // 見出しがない場合： 「問題：… / 答え：…」の繰り返しブロックを試す
     var blockRe = /(?:問題|質問)\s*[:：]\s*([\s\S]*?)(?:答え|解答|回答)\s*[:：]\s*([^\n]*(?:\n(?!\s*(?:問題|質問)\s*[:：])[^\n]*)*)/g;
     var m, found = [];
     while((m = blockRe.exec(text)) !== null){ found.push({ question: m[1].trim(), answer: m[2].trim() }); }
     if(found.length) pairs = found;
     else {
-      // 見出しがない場合：空行で区切られた塊ごとに「問題 … 答え：…」を探す（選択肢の行が混ざっていてもよい）
       var blocks = text.split(/\n\s*\n/);
       var bp = [];
       blocks.forEach(function(b){
@@ -596,7 +574,6 @@ function parsePastedText(raw){
       pairs = bp;
     }
   }
-  // 空の問題は除外し、選択式の検出を行う
   var result = [];
   pairs.forEach(function(p){
     if(!p.question || !p.answer) return;
@@ -617,17 +594,16 @@ function renderPastePreview(){
       var opts = it.choices.map(function(c, ci){
         return '<div class="choice-row"><label><input type="radio" name="' + rname + '"' + (ci===it.correctIndex ? " checked" : "") + '> 正解</label><input type="text" data-pchoice value="' + esc(c) + '"></div>';
       }).join("");
-      return '<div class="block" style="background:var(--surface);margin-bottom:10px" data-parsed="' + idx + '"><div class="block-head"><strong>解析 ' + (idx+1) + '（選択式）</strong><button class="btn small danger" type="button" data-remove-parsed="' + idx + '">外す</button></div>' +
+      return '<div class="block" data-parsed="' + idx + '"><div class="block-head"><strong>' + (idx+1) + '（選択式）</strong><button class="btn small danger" type="button" data-remove-parsed="' + idx + '">外す</button></div>' +
         '<label class="flabel">問題文</label><textarea data-pq>' + esc(it.question) + '</textarea>' +
         '<label class="flabel">選択肢（正解にチェック）</label>' + opts + '</div>';
     }
-    return '<div class="block" style="background:var(--surface);margin-bottom:10px" data-parsed="' + idx + '"><div class="block-head"><strong>解析 ' + (idx+1) + '（単語帳・記述）</strong><button class="btn small danger" type="button" data-remove-parsed="' + idx + '">外す</button></div>' +
+    return '<div class="block" data-parsed="' + idx + '"><div class="block-head"><strong>' + (idx+1) + '（単語帳・記述）</strong><button class="btn small danger" type="button" data-remove-parsed="' + idx + '">外す</button></div>' +
       '<label class="flabel">問題文</label><textarea data-pq>' + esc(it.question) + '</textarea>' +
       '<label class="flabel">答え</label><input type="text" data-pa value="' + esc(it.answer) + '"></div>';
   }).join("");
   box.querySelectorAll("[data-remove-parsed]").forEach(function(b){
     b.addEventListener("click", function(){
-      // 削除前に編集中の内容を保持する
       syncParsedFromDom();
       parsedItems.splice(parseInt(b.getAttribute("data-remove-parsed"),10), 1);
       document.getElementById("pasteMsg").textContent = parsedItems.length ? "解析結果：" + parsedItems.length + "問" : "解析結果をすべて外しました。";
@@ -665,7 +641,7 @@ document.getElementById("btnParsePaste").addEventListener("click", function(){
     renderPastePreview(); return;
   }
   var choiceCount = parsedItems.filter(function(x){ return x.type==="choice"; }).length;
-  msg.textContent = parsedItems.length + "問を読み取りました" + (choiceCount ? "（うち選択式 " + choiceCount + "問）" : "") + "。内容を確認して、下のボタンで追加してください。番号が合っていない・答えが空のものは除いています。";
+  msg.textContent = parsedItems.length + "問を読み取りました" + (choiceCount ? "（うち選択式 " + choiceCount + "問）" : "") + "。内容を確認して、下のボタンで追加してください。";
   renderPastePreview();
 });
 document.getElementById("btnClearPaste").addEventListener("click", function(){
@@ -687,26 +663,36 @@ document.getElementById("btnAddParsed").addEventListener("click", function(){
       state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "flashcard", question: it.question, answer: it.answer, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
     }
   });
-  markDirty(valid.length + "問を貼り付けから追加しました。ファイルへの書き出しを忘れずに。");
+  markDirty();
   toast(valid.length + "問を追加しました");
   parsedItems = []; document.getElementById("pasteInput").value = ""; document.getElementById("pasteMsg").textContent = ""; renderPastePreview();
-  renderAll(); showTab("list");
+  renderAll(); showScreen("list");
 });
 
 /* ---------- 勉強 ---------- */
 function renderStudy(){
   var area = document.getElementById("studyArea");
-  var s = state.subjects.find(function(x){ return x.id===selectedSubjectId; });
-  if(!s){ area.innerHTML = '<div class="empty">先に教科を選んでください。</div>'; return; }
+  var s = currentSubject();
+  if(!s){
+    area.innerHTML = '<div class="empty">まずは教科を作ってください。<br><button class="btn primary" id="btnEmptyAddSubject">教科を追加する</button></div>';
+    document.getElementById("btnEmptyAddSubject").addEventListener("click", function(){
+      document.getElementById("subjAddRow").hidden = false;
+      document.getElementById("newSubjectName").focus();
+      window.scrollTo(0,0);
+    });
+    return;
+  }
   var ps = problemsOf(s.id);
-  if(!ps.length){ area.innerHTML = '<div class="empty">この教科にはまだ問題がありません。「問題を作る」から追加してください。</div>'; return; }
+  if(!ps.length){
+    area.innerHTML = '<div class="empty">「' + esc(s.name) + '」にはまだ問題がありません。<br><button class="btn primary" onclick="showScreen(\'add\')">問題を追加する</button></div>';
+    return;
+  }
   if(!studyQueue.length || studyIndex >= studyQueue.length){
-    area.innerHTML = '<div class="study-card"><p class="sq">' + ps.length + '問あります</p><p class="hint">シャッフルして1問ずつ出します。解くたびに「完璧 / ミス」の判定が累計で更新されます。</p><button class="btn primary" id="btnStartStudy">勉強をはじめる</button></div>';
+    area.innerHTML = '<div class="study-card"><p class="sq center">' + esc(s.name) + '：' + ps.length + '問</p><p class="hint">シャッフルして1問ずつ出します。</p><button class="btn primary big" id="btnStartStudy" style="margin-top:14px">勉強をはじめる</button></div>';
     document.getElementById("btnStartStudy").addEventListener("click", function(){
       studyQueue = ps.slice();
       for(var i=studyQueue.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var tmp = studyQueue[i]; studyQueue[i]=studyQueue[j]; studyQueue[j]=tmp; }
       studyIndex = 0; renderStudyCard();
-      if(!timerRunning) toggleTimer();
     });
     return;
   }
@@ -716,22 +702,21 @@ function renderStudyCard(){
   var area = document.getElementById("studyArea");
   var p = studyQueue[studyIndex];
   if(!p){ renderStudy(); return; }
-  studyAnswered = false; studyFlipped = false;
-  var head = '<p class="hint">' + (studyIndex+1) + ' / ' + studyQueue.length + '問 ・ 現在：<strong>' + statusLabel(statusOf(p)) + '</strong>（正解 ' + p.correct + ' / ' + p.attempts + '回）</p>';
+  studyAnswered = false;
+  var head = '<p class="prog">' + (studyIndex+1) + ' / ' + studyQueue.length + '問目 ・ いまの判定：<strong>' + statusLabel(statusOf(p)) + '</strong></p>';
   if(p.type==="flashcard"){
     area.innerHTML = '<div class="study-card">' + head + '<div class="sq">' + esc(p.question) + '</div><div id="flipZone"></div>' +
-      '<div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" id="btnFlip">答えを見る</button></div></div>';
+      '<button class="btn primary big" id="btnFlip" style="margin-top:18px">答えを見る</button></div>';
     document.getElementById("btnFlip").addEventListener("click", function(){
-      studyFlipped = true;
       document.getElementById("flipZone").innerHTML = '<div class="sa">' + esc(p.answer) + '</div>';
-      this.outerHTML = '<button class="btn primary" id="btnOk">○ 正解だった</button> <button class="btn" id="btnNg">× 間違えた</button>';
+      this.outerHTML = '<div class="judge-row"><button class="btn primary" id="btnOk">正解だった</button><button class="btn" id="btnNg">ちがった</button></div>';
       document.getElementById("btnOk").addEventListener("click", function(){ judge(p, true); });
       document.getElementById("btnNg").addEventListener("click", function(){ judge(p, false); });
     });
   } else {
     var order = p.choices.map(function(c,i){ return i; });
     for(var i=order.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var tmp = order[i]; order[i]=order[j]; order[j]=tmp; }
-    area.innerHTML = '<div class="study-card" style="text-align:left">' + head + '<div class="sq" style="text-align:left">' + esc(p.question) + '</div><div style="margin-top:14px" id="choiceZone">' +
+    area.innerHTML = '<div class="study-card">' + head + '<div class="sq">' + esc(p.question) + '</div><div style="margin-top:16px" id="choiceZone">' +
       order.map(function(ci){ return '<button class="choice-btn" data-ci="' + ci + '">' + esc(p.choices[ci]) + '</button>'; }).join("") +
       '</div><div id="fbZone"></div></div>';
     area.querySelectorAll(".choice-btn").forEach(function(b){
@@ -744,7 +729,7 @@ function renderStudyCard(){
           if(xi===p.correctIndex) x.classList.add("correct"); else if(x===b) x.classList.add("wrong");
           x.disabled = true;
         });
-        document.getElementById("fbZone").innerHTML = '<div class="feedback">' + (ok ? "◎ 正解！" : "× 不正解… 正解は「" + esc(p.choices[p.correctIndex]) + "」") + '</div><button class="btn primary" id="btnNext">次の問題へ</button>';
+        document.getElementById("fbZone").innerHTML = '<div class="feedback">' + (ok ? "◎ 正解！" : "× 不正解… 正解は「" + esc(p.choices[p.correctIndex]) + "」") + '</div><button class="btn primary big" id="btnNext">次の問題へ</button>';
         recordResult(p, ok);
         document.getElementById("btnNext").addEventListener("click", nextProblem);
       });
@@ -753,9 +738,8 @@ function renderStudyCard(){
 }
 function judge(p, ok){
   recordResult(p, ok);
-  var area = document.getElementById("studyArea");
   var zone = document.getElementById("flipZone");
-  zone.innerHTML += '<div class="feedback">' + (ok ? "記録しました" : "記録しました。次で取り返そう") + ' → 今の判定：' + statusLabel(statusOf(p)) + '</div><button class="btn primary" id="btnNext2">次の問題へ</button>';
+  zone.innerHTML += '<div class="feedback">記録しました → 判定：' + statusLabel(statusOf(p)) + '</div><button class="btn primary big" id="btnNext2">次の問題へ</button>';
   document.getElementById("btnNext2").addEventListener("click", nextProblem);
   var okB = document.getElementById("btnOk"), ngB = document.getElementById("btnNg");
   if(okB) okB.disabled = true; if(ngB) ngB.disabled = true;
@@ -763,86 +747,37 @@ function judge(p, ok){
 function recordResult(p, ok){
   var real = state.problems.find(function(x){ return x.id===p.id; });
   if(real){ real.attempts++; if(ok) real.correct++; p.attempts = real.attempts; p.correct = real.correct; }
-  markDirty("回答を記録しました。ファイルへの書き出しを忘れずに。");
-  renderSubjects(); renderMain();
+  markDirty();
+  renderSubjects(); renderList();
 }
 function nextProblem(){
   studyIndex++;
   if(studyIndex >= studyQueue.length){
     var area = document.getElementById("studyArea");
-    area.innerHTML = '<div class="study-card"><p class="sq">おつかれさま！全部解き終わりました 🎉</p><p class="hint">判定は「問題一覧」と「記録・円グラフ」で確認できます。タイマーが動いていたら止めて時間を記録してください。</p><button class="btn primary" id="btnAgain">もう一度シャッフルして解く</button></div>';
+    area.innerHTML = '<div class="study-card"><p class="sq center">おつかれさま！<br>全部解き終わりました</p><button class="btn primary big" id="btnAgain" style="margin-top:14px">もう一度解く</button></div>';
     document.getElementById("btnAgain").addEventListener("click", function(){ studyQueue = []; renderStudy(); });
     renderAll(); return;
   }
   renderStudyCard();
 }
 
-/* ---------- タイマー ---------- */
-function toggleTimer(){
-  var btn = document.getElementById("btnTimerToggle");
-  if(!timerRunning){
-    if(!selectedSubjectId){ toast("先に教科を選んでください"); return; }
-    timerRunning = true; timerSubjectId = selectedSubjectId; timerStart = Date.now(); timerElapsedBase = 0;
-    btn.textContent = "⏸ ストップして記録";
-    timerInt = setInterval(function(){ document.getElementById("timerDisplay").textContent = fmtClock(timerElapsedBase + (Date.now()-timerStart)/1000); }, 250);
-  } else {
-    var sec = Math.round(timerElapsedBase + (Date.now()-timerStart)/1000);
-    state.studySeconds[timerSubjectId] = (state.studySeconds[timerSubjectId]||0) + sec;
-    timerRunning = false; clearInterval(timerInt);
-    btn.textContent = "▶ スタート";
-    document.getElementById("timerDisplay").textContent = "00:00";
-    markDirty(fmtTime(sec) + "の勉強時間を記録しました。ファイルへの書き出しを忘れずに。");
-    toast(fmtTime(sec) + "を記録しました"); renderAll();
-  }
-}
-document.getElementById("btnTimerToggle").addEventListener("click", toggleTimer);
-
-/* ---------- 記録・円グラフ ---------- */
+/* ---------- 記録 ---------- */
 function renderStats(){
-  var entries = state.subjects.map(function(s,i){ return { name: s.name, sec: state.studySeconds[s.id]||0, color: COLORS[i % COLORS.length] }; }).filter(function(e){ return e.sec > 0; });
-  var total = entries.reduce(function(a,e){ return a+e.sec; }, 0);
-  var pieWrap = document.getElementById("pieWrap"), legend = document.getElementById("pieLegend");
-  if(!total){
-    pieWrap.innerHTML = '<div class="empty" style="min-width:220px">まだ勉強時間が記録されていません。<br>「勉強する」画面でタイマーを使ってください。</div>'; legend.innerHTML = "";
-  } else {
-    var cx=110, cy=110, r=100; var startAngle = -Math.PI/2; var paths = "";
-    entries.forEach(function(e){
-      var frac = e.sec/total; var endAngle = startAngle + frac*Math.PI*2;
-      if(entries.length===1){ paths += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+e.color+'"/>'; }
-      else {
-        var x1 = cx + r*Math.cos(startAngle), y1 = cy + r*Math.sin(startAngle);
-        var x2 = cx + r*Math.cos(endAngle), y2 = cy + r*Math.sin(endAngle);
-        var large = frac > 0.5 ? 1 : 0;
-        paths += '<path d="M '+cx+' '+cy+' L '+x1.toFixed(1)+' '+y1.toFixed(1)+' A '+r+' '+r+' 0 '+large+' 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+e.color+'" stroke="var(--surface)" stroke-width="2"/>';
-      }
-      startAngle = endAngle;
-    });
-    pieWrap.innerHTML = '<svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="教科別勉強時間の円グラフ">' + paths + '<circle cx="110" cy="110" r="52" fill="var(--surface)"/><text x="110" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">合計</text><text x="110" y="126" text-anchor="middle" font-size="13" fill="var(--muted)">' + esc(fmtTime(total)) + '</text></svg>';
-    legend.innerHTML = entries.map(function(e){ return '<li><span class="dot" style="background:'+e.color+'"></span><span><strong>' + esc(e.name) + '</strong> — ' + fmtTime(e.sec) + '（' + Math.round(e.sec/total*100) + '%）</span></li>'; }).join("");
-  }
-  var tbl = document.getElementById("statsTable");
-  if(!state.subjects.length){ tbl.innerHTML = '<div class="empty">教科がまだありません。</div>'; }
-  else {
-    tbl.innerHTML = '<table><thead><tr><th>教科</th><th>勉強時間</th><th>割合</th><th>問題数</th></tr></thead><tbody>' +
-      state.subjects.map(function(s){ var sec = state.studySeconds[s.id]||0; return '<tr><td>' + esc(s.name) + '</td><td>' + fmtTime(sec) + '</td><td>' + (total ? Math.round(sec/total*100)+"%" : "—") + '</td><td>' + problemsOf(s.id).length + '問</td></tr>'; }).join("") +
-      '</tbody></table>';
-  }
   var all = state.problems; var c = { mada:0, perfect:0, miss:0 };
   all.forEach(function(p){ c[statusOf(p)]++; });
   document.getElementById("statusSummary").innerHTML = all.length ?
-    '<div class="chips"><span class="chip">全' + all.length + '問</span><span class="chip">まだ ' + c.mada + '</span><span class="chip">完璧 ' + c.perfect + '</span><span class="chip">ミス ' + c.miss + '</span></div><p class="hint">「完璧」は解いた結果の累計で正解が過半数の問題、「ミス」はそうでない問題です。解き直すと判定は変わります。</p>' :
+    '<div class="chips"><span class="chip">全' + all.length + '問</span><span class="chip">まだ ' + c.mada + '</span><span class="chip">完璧 ' + c.perfect + '</span><span class="chip">ミス ' + c.miss + '</span></div>' :
     '<div class="empty">問題がまだありません。</div>';
 }
 
 /* ---------- ファイル入出力 ---------- */
-function renderJsonPreview(){ document.getElementById("jsonPreview").value = JSON.stringify(state, null, 2); }
 document.getElementById("btnExport").addEventListener("click", function(){
   var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "benkyo-data.json"; a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   dirty = false;
-  document.getElementById("fileStatus").textContent = "書き出しました（benkyo-data.json）。このファイルを自分のパソコンに置いておけば、次回読み込んで続きができます。GitHubに上げる場合も、このサイトのファイルと一緒に置けます。";
+  setStatus("保存しました（benkyo-data.json）。別の端末では、このファイルを「読み込む」で開けます。", false);
   toast("ファイルを書き出しました");
 });
 document.getElementById("fileImport").addEventListener("change", function(e){
@@ -852,44 +787,45 @@ document.getElementById("fileImport").addEventListener("change", function(e){
     try {
       var data = JSON.parse(reader.result);
       if(!data || !Array.isArray(data.subjects) || !Array.isArray(data.problems)) throw new Error("bad format");
-      state = { version: 1, subjects: data.subjects, problems: data.problems, studySeconds: data.studySeconds || {} };
-      state.subjects.forEach(function(s){ if(state.studySeconds[s.id]==null) state.studySeconds[s.id]=0; state.problems.forEach(function(p){ if(p.attempts==null){p.attempts=0;p.correct=0;} }); });
+      state = { version: 1, subjects: data.subjects, problems: data.problems };
+      state.problems.forEach(function(p){ if(p.attempts==null){ p.attempts=0; p.correct=0; } });
       selectedSubjectId = state.subjects.length ? state.subjects[0].id : null;
-      studyQueue = [];
-      document.getElementById("fileStatus").textContent = "「" + file.name + "」を読み込みました。教科 " + state.subjects.length + "件 ・ 問題 " + state.problems.length + "問です。";
+      studyQueue = []; dirty = false;
+      setStatus("「" + file.name + "」を読み込みました。教科 " + state.subjects.length + "件 ・ 問題 " + state.problems.length + "問です。", false);
       toast("読み込みました"); renderAll();
+      if(currentScreen==="study") renderStudy();
     } catch(err){ toast("読み込めませんでした。このサイトで書き出したファイルか確認してください"); }
     e.target.value = "";
   };
   reader.readAsText(file);
 });
 document.getElementById("btnClear").addEventListener("click", function(){
-  if(timerRunning) toggleTimer();
-  state = { version: 1, subjects: [], problems: [], studySeconds: {} };
+  state = { version: 1, subjects: [], problems: [] };
   selectedSubjectId = null; studyQueue = [];
-  parsedItems = []; var pi = document.getElementById("pasteInput"); if(pi) pi.value = ""; var pm = document.getElementById("pasteMsg"); if(pm) pm.textContent = ""; renderPastePreview();
-  document.getElementById("blocks").innerHTML = ""; document.getElementById("blocks").appendChild(createBlock());
-  markDirty("すべて消しました。必要なデータは先に書き出しておいてください。");
-  toast("すべて消しました"); renderAll();
+  parsedItems = []; document.getElementById("pasteInput").value = ""; document.getElementById("pasteMsg").textContent = ""; renderPastePreview();
+  document.getElementById("fQuestion").value = ""; document.getElementById("fAnswer").value = "";
+  document.querySelectorAll("#fChoices input[type='text']").forEach(function(i){ i.value = ""; });
+  markDirty();
+  toast("すべて消しました"); renderAll(); showScreen("study");
 });
 document.getElementById("btnSample").addEventListener("click", function(){
   if(state.subjects.length){ toast("すでにデータがあるので、サンプルは入れませんでした"); return; }
   var e1 = { id: uid(), name: "英語" }, e2 = { id: uid(), name: "情報・IT" };
-  state.subjects = [e1, e2]; state.studySeconds = {}; state.studySeconds[e1.id] = 0; state.studySeconds[e2.id] = 0;
+  state.subjects = [e1, e2];
   state.problems = [
     { id: uid(), subjectId: e1.id, type: "flashcard", question: "apple", answer: "りんご", choices: [], correctIndex: -1, attempts: 0, correct: 0 },
     { id: uid(), subjectId: e1.id, type: "flashcard", question: "library", answer: "図書館", choices: [], correctIndex: -1, attempts: 0, correct: 0 },
     { id: uid(), subjectId: e2.id, type: "choice", question: "コンピュータの「CPU」の役割として正しいものはどれ？", answer: "計算や制御を行う中心の部品", choices: ["データを長く保存する", "計算や制御を行う中心の部品", "画面に絵を出すだけの部品", "電源を入れるボタン"], correctIndex: 1, attempts: 0, correct: 0 }
   ];
   selectedSubjectId = e1.id;
-  markDirty("サンプルを入れました。試し終わったら「すべて消す」で空に戻せます。");
-  toast("サンプルを入れました"); renderAll();
+  markDirty();
+  toast("サンプルを入れました"); renderAll(); showScreen("study");
 });
 
 /* ---------- 初期化 ---------- */
-function renderAll(){ renderSubjects(); renderMain(); renderStats(); renderJsonPreview(); }
-document.getElementById("blocks").appendChild(createBlock());
+function renderAll(){ renderSubjects(); renderList(); renderStats(); }
 renderAll();
+renderStudy();
 window.addEventListener("beforeunload", function(e){ if(dirty){ e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
