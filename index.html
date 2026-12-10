@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,6 +18,18 @@
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#121613; --surface:#1c221e; --surface2:#242c27; --ink:#e8ede9; --muted:#9aaba0; --line:#333d36;
+    --green:#4ade80; --green-soft:#14532d; --red-soft:#450a0a; --amber-soft:#451a03; --blue-soft:#172554; --shadow:0 2px 10px rgba(0,0,0,.3); }
+}
+:root[data-theme="light"]{
+  --bg:#f2f4f2; --surface:#ffffff; --surface2:#e9ede9; --ink:#1b2420; --muted:#5f6f65; --line:#d9ded9;
+  --green:#177245; --green-soft:#dff3e4; --red:#c0272d; --red-soft:#fde3e3;
+  --amber:#b45309; --amber-soft:#fdf0d5; --blue:#1d4ed8; --blue-soft:#dbeafe;
+  --shadow:0 2px 10px rgba(0,0,0,.05);
+}
+:root[data-theme="dark"]{ --bg:#121613; --surface:#1c221e; --surface2:#242c27; --ink:#e8ede9; --muted:#9aaba0; --line:#333d36;
+    --green:#4ade80; --green-soft:#14532d; --red-soft:#450a0a; --amber-soft:#451a03; --blue-soft:#172554; --shadow:0 2px 10px rgba(0,0,0,.3); }
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{ --bg:#121613; --surface:#1c221e; --surface2:#242c27; --ink:#e8ede9; --muted:#9aaba0; --line:#333d36;
     --green:#4ade80; --green-soft:#14532d; --red-soft:#450a0a; --amber-soft:#451a03; --blue-soft:#172554; --shadow:0 2px 10px rgba(0,0,0,.3); }
 }
 *{box-sizing:border-box}
@@ -39,7 +51,8 @@ input,select,textarea{font:inherit;color:var(--ink)}
 /* ボタン */
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:48px}
 .btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
-@media (prefers-color-scheme: dark){ .btn.primary{color:#052e16} }
+:root[data-theme="dark"] .btn.primary{color:#052e16}
+@media (prefers-color-scheme: dark){ :root[data-theme="system"] .btn.primary{color:#052e16} }
 .btn.danger{color:var(--red)}
 .btn.small{min-height:40px;padding:6px 12px;font-size:13px;border-radius:10px}
 .btn.big{width:100%;justify-content:center;font-size:17px;min-height:56px;border-radius:14px}
@@ -50,10 +63,18 @@ input,select,textarea{font:inherit;color:var(--ink)}
 .subj-chips{display:flex;flex-wrap:wrap;gap:8px}
 .schip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;min-height:48px}
 .schip.active{background:var(--green);color:#fff;border-color:var(--green)}
-@media (prefers-color-scheme: dark){ .schip.active{color:#052e16} }
+:root[data-theme="dark"] .schip.active{color:#052e16}
+@media (prefers-color-scheme: dark){ :root[data-theme="system"] .schip.active{color:#052e16} }
 .schip.add{border-style:dashed;color:var(--muted);background:transparent}
 .subj-add{display:flex;gap:8px;margin-top:10px}
 .subj-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);min-height:48px}
+
+/* 単元チップ */
+.unitbar{margin:2px 0 4px}
+.unit-label{font-size:12.5px;font-weight:900;color:var(--muted);margin:8px 0 6px}
+.uchip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:44px}
+.uchip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.uchip.add{border-style:dashed;color:var(--muted);background:transparent}
 
 /* 画面共通 */
 section.screen{margin-top:12px}
@@ -87,7 +108,8 @@ section.screen{margin-top:12px}
 .pitem .q{font-weight:700;white-space:pre-wrap;font-size:15.5px}
 .pitem .a{font-size:14px;color:var(--muted);margin-top:6px;white-space:pre-wrap}
 .pitem .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
-.pitem .row{display:flex;justify-content:flex-end;margin-top:8px}
+.pitem .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.pitem .ans-label{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.04em}
 .count-line{font-size:13.5px;color:var(--muted);margin:2px 0 12px}
 
 /* フォーム */
@@ -97,7 +119,8 @@ textarea{resize:vertical;min-height:64px}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-weight:700;min-height:48px;font-size:15px}
 .seg button.active{background:var(--green);color:#fff;border-color:var(--green)}
-@media (prefers-color-scheme: dark){ .seg button.active{color:#052e16} }
+:root[data-theme="dark"] .seg button.active{color:#052e16}
+@media (prefers-color-scheme: dark){ :root[data-theme="system"] .seg button.active{color:#052e16} }
 .choice-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .choice-row input[type="text"]{flex:1;min-width:0}
 .choice-row label{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:8px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
@@ -109,21 +132,31 @@ details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:1
 .block-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .block-head strong{font-size:14px}
 
-/* 教科の管理 */
-.manage-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.manage-row:last-child{border-bottom:none}
-.manage-row .mname{font-weight:700;flex:1;min-width:0}
-.manage-row .mmeta{font-size:12.5px;color:var(--muted)}
-
-/* 記録 */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{background:var(--surface2);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
-
 /* 下部タブバー */
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding))}
 .tabbar button{flex:1;background:none;border:none;padding:14px 4px 10px;font-weight:700;font-size:15.5px;color:var(--muted);min-height:58px}
 .tabbar button.active{color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
 
+.edit-zone{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.edit-zone .flabel{margin-top:10px}
+.edit-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.edit-actions .btn{flex:1;justify-content:center}
+.result-stats{font-size:15px;color:var(--muted);margin:10px 0 4px;line-height:1.7}
+.result-stats strong{color:var(--ink)}
+/* チップ横の×ボタン */
+.chip-wrap{display:inline-flex;align-items:center;gap:4px}
+.chip-x{border:1px solid var(--line);background:var(--surface);color:var(--red);border-radius:999px;width:36px;height:36px;min-width:36px;padding:0;font-size:19px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.chip-x:active{background:var(--red-soft)}
+
+/* 確認ダイアログ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal-overlay[hidden]{display:none}
+.modal-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.modal-box h2{font-size:17px;margin:0 0 10px}
+.modal-box p{font-size:14.5px;margin:0;white-space:pre-wrap}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+.modal-actions .btn{flex:1;justify-content:center}
+.btn.danger-solid{background:var(--red);color:#fff;border-color:var(--red)}
 .toast{position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding)));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:700;box-shadow:var(--shadow);display:none;z-index:50;max-width:92vw;text-align:center}
 </style>
 </head>
@@ -140,12 +173,22 @@ details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:1
     <p class="file-status" id="fileStatus">データはこの端末の中だけにあります。終わったら「書き出す」でファイルに保存してください。</p>
   </header>
 
-  <div class="subjbar">
+  <div class="subjbar" id="subjBar">
     <div class="subj-chips" id="subjChips"></div>
     <div class="subj-add" id="subjAddRow" hidden>
       <input type="text" id="newSubjectName" placeholder="教科名（例：英語）" aria-label="新しい教科名">
       <button class="btn primary" id="btnAddSubject">追加</button>
       <button class="btn" id="btnCancelSubject">やめる</button>
+    </div>
+  </div>
+
+  <div class="unitbar" id="unitBar" hidden>
+    <p class="unit-label">単元（教科の中のテーマ）</p>
+    <div class="subj-chips" id="unitChips"></div>
+    <div class="subj-add" id="unitAddRow" hidden>
+      <input type="text" id="newUnitName" placeholder="単元名（例：二次関数）" aria-label="新しい単元名">
+      <button class="btn primary" id="btnAddUnit">追加</button>
+      <button class="btn" id="btnCancelUnit">やめる</button>
     </div>
   </div>
 
@@ -158,11 +201,13 @@ details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:1
     <!-- 一覧 -->
     <section class="screen" id="screen-list" hidden>
       <p class="count-line" id="listCount"></p>
+      <p class="hint" id="listHint" style="margin:0 0 12px">答えは隠れています。思い出してから「答えを見る」で確認してください。「編集」を押すと、その場で問題文や答え・選択肢を直せます。「完璧」は解いた結果の累計で正解が過半数の問題、「ミス」はそうでない問題です。</p>
       <div id="problemList"></div>
     </section>
 
     <!-- 追加 -->
     <section class="screen" id="screen-add" hidden>
+      <p class="count-line" id="addTarget" style="margin:0 0 12px"></p>
       <details class="pastebox" id="pasteBox">
         <summary>まとめて貼り付けで追加</summary>
         <p class="hint" style="margin:4px 0 10px">「問題」と「答え」を番号つきで貼ると自動で読み取ります。選択肢は問題の下に「選択肢：…」と書くか、<code>A. 東京</code> のような行を並べてもOKです。</p>
@@ -182,7 +227,7 @@ details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:1
         <div id="pastePreview"></div>
         <div id="pasteAddRow" hidden style="margin-top:10px">
           <button class="btn primary big" id="btnAddParsed" type="button">この内容でまとめて追加する</button>
-          <p class="hint" style="margin-top:6px">不要な問題は「外す」で除けます。追加先は今選んでいる教科です。</p>
+          <p class="hint" style="margin-top:6px">不要な問題は「外す」で除けます。追加先は今選んでいる教科・単元です。</p>
         </div>
       </details>
 
@@ -209,24 +254,32 @@ details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:1
       </div>
 
       <div class="card" style="margin-top:14px">
-        <h2>教科の管理</h2>
-        <div id="subjectManage"></div>
-      </div>
-    </section>
-
-    <!-- 記録 -->
-    <section class="screen" id="screen-stats" hidden>
-      <div class="card">
-        <h2>問題のでき具合</h2>
-        <div id="statusSummary"></div>
-        <p class="hint">「完璧」は解いた結果の累計で正解が過半数の問題、「ミス」はそうでない問題です。</p>
-      </div>
-      <div class="card" style="margin-top:14px">
         <h2>その他</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn" id="btnSample">サンプルで試す</button>
           <button class="btn danger" id="btnClear">すべて消す</button>
         </div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section class="screen" id="screen-settings" hidden>
+      <div class="card">
+        <h2>表示モード</h2>
+        <p class="sub">ライトモードとダークモードを切り替えられます。「端末に合わせる」を選ぶと、端末の設定に合わせて自動で切り替わります。</p>
+        <div class="seg" id="themeSeg" role="group" aria-label="表示モード">
+          <button type="button" data-theme-mode="light">ライト</button>
+          <button type="button" data-theme-mode="dark">ダーク</button>
+          <button type="button" data-theme-mode="system">端末に合わせる</button>
+        </div>
+        <p class="hint" id="themeStatus" role="status" style="margin-top:10px"></p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>データの消去</h2>
+        <p class="sub">教科・単元・問題をすべて消します。消したデータは元に戻せません。必要な場合は、先に上の「書き出す」でファイルに保存してください。</p>
+        <p class="count-line" id="settingsDataInfo" style="margin:0 0 12px"></p>
+        <button class="btn danger big" id="btnClearSettings" type="button">すべてのデータを消す</button>
       </div>
     </section>
   </main>
@@ -236,24 +289,76 @@ details.pastebox summary{cursor:pointer;font-weight:900;font-size:16px;padding:1
   <button data-screen="study" class="active">勉強</button>
   <button data-screen="list">一覧</button>
   <button data-screen="add">追加</button>
-  <button data-screen="stats">記録</button>
+  <button data-screen="settings">設定</button>
 </nav>
+<div class="modal-overlay" id="confirmOverlay" hidden>
+  <div class="modal-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">削除の確認</h2>
+    <p id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button class="btn" id="btnConfirmCancel" type="button">キャンセル</button>
+      <button class="btn danger-solid" id="btnConfirmOk" type="button">削除する</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-var state = { version: 1, subjects: [], problems: [] };
+var EMBEDDED_DATA = {"version":1,"subjects":[{"id":"idmxcsleqvsikl0t","name":"ソフトウェア"},{"id":"idmxcsqpx8zw2xe2","name":"公共"},{"id":"idmxcsvgu5x2xfyq","name":"英語"}],"problems":[{"id":"idmxcspy8a21ex6d","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"下のネットワークの設定（IPアドレスとサブネットマスク）の場合、同一ネットワークグループに所属するIPアドレスはどれか。IPアドレス：10.1.2.146、サブネットマスク：255.255.255.240","answer":"10.1.2.144/28","choices":["10.1.2.132/26","10.1.2.132/28","10.1.2.144/26","10.1.2.144/28"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8a1hk5q4","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"サブネットマスク255.255.254.0のネットワークで、ホストとして使えるアドレスの個数の上限はどれか。","answer":"510","choices":["23","24","254","510"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8anqk0i5","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"サブネットマスクが255.255.255.240のとき、同一ネットワークに所属しているIPアドレスはどれか。","answer":"192.168.1.17 と 192.168.1.29","choices":["192.168.1.14 と 192.168.1.17","192.168.1.17 と 192.168.1.29","192.168.1.29 と 192.168.1.33","192.168.1.33 と 192.168.1.49"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8afu6pvr","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"IPv4アドレスの表記として間違っているものはどれか。","answer":"10.10.10.256","choices":["10.0.0.0","10.10.10.256","192.168.0.1","224.0.1.1"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8anmlldg","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"可変長サブネットマスクとして正しいものの組み合わせはどれか。ア：255.255.255.1、イ：255.255.255.32、ウ：255.255.255.192、エ：255.255.255.240","answer":"ウとエ","choices":["アとイ","アとウ","ウとエ","イとエ"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8acd6fzj","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"PCに設定するIPv4のIPアドレスの表記の例として、適切ではないものの組み合わせはどれか。ア：00.00.11.aa.bb.cc、イ：050-1234-5678、ウ：10.123.45.67、エ：http://www.example.co.jp/","answer":"アとイとエ","choices":["アとイ","アとエ","アとイとエ","イとエ"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8azh7jdf","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"サブネットマスクの役割として、適切なものはどれか。","answer":"IPアドレスに含まれるネットワークアドレスと、そのネットワークに属する個々のコンピュータのホストアドレスを区分する。","choices":["IPアドレスからEthernet上のMACアドレスを割り出す。","IPアドレスに含まれるネットワークアドレスと、そのネットワークに属する個々のコンピュータのホストアドレスを区分する。","インターネットと内部ネットワークを中継するときのグローバルIPアドレスとプライベートIPアドレスを対応付ける。","通信相手先のドメイン名とIPアドレスを対応付ける。"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8aaj0ugc","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報セキュリティに必要とされることは、「情報の（①）を維持すること」である。①に当てはまる用語はどれか。","answer":"機密性","choices":["機密性","完全性","可用性","真正性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8birnotl","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報セキュリティに必要とされることは、「情報の（②）を維持すること」である。②に当てはまる用語はどれか。","answer":"完全性","choices":["完全性","機密性","可用性","安全性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b3dur0h","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報セキュリティに必要とされることは、「情報の（③）を維持すること」である。③に当てはまる用語はどれか。","answer":"可用性","choices":["可用性","機密性","完全性","保守性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bjjuhql","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"利用者や情報が適正であることを明確にする（④）に当てはまる用語はどれか。","answer":"真正性","choices":["真正性","機密性","責任追跡性","否認防止"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b0as19w","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"利用者や情報システムに対して誰がどのような行為をしたかの責任を明確にする（⑤）に当てはまる用語はどれか。","answer":"責任追跡性","choices":["責任追跡性","真正性","否認防止","信頼性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bxldhah","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報の作成者が作成した事実を後から否認できないようにする（⑥）に当てはまる用語はどれか。","answer":"否認防止","choices":["否認防止","責任追跡性","真正性","信頼性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bisjgly","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報システムの処理が適切で、欠陥や不具合なく動作できる構成にする（⑦）に当てはまる用語はどれか。","answer":"信頼性","choices":["信頼性","完全性","可用性","保守性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b1pdm5x","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"実際に情報資産が損なわれてしまった状態を（⑧）という。⑧に当てはまる用語はどれか。","answer":"インシデント","choices":["インシデント","リスク","脅威","脆弱性"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b07kqlc","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報資産に対して危害や損失を発生させる原因である（⑨）に当てはまる用語はどれか。","answer":"脅威","choices":["脅威","脆弱性","リスク","インシデント"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bpx0knv","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"不正侵入や情報漏えいなどのシステム上の問題点・欠陥である（⑩）に当てはまる用語はどれか。","answer":"脆弱性","choices":["脆弱性","脅威","リスク","情報資産"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bjzxx5q","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「改ざん」に最も適する説明はどれか。","answer":"管理者の許可なしに、データの書き換えをする。","choices":["コンピュータ内の任意の情報を、情報の所有者の意図に反して、インターネット上に漏えいさせる。","ネットワークを流れるデータや保存されているデータを不正に入手する。","管理者の許可なしに、データの書き換えをする。","データやプログラムの削除、ハードディスクの初期化などを行う。"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bm5z5bp","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「情報漏えい」に最も適する説明はどれか。","answer":"コンピュータ内の任意の情報を、情報の所有者の意図に反して、インターネット上に漏えいさせる。","choices":["コンピュータ内の任意の情報を、情報の所有者の意図に反して、インターネット上に漏えいさせる。","ネットワークを流れるデータや保存されているデータを不正に入手する。","管理者の許可なしに、データの書き換えをする。","別の個人を装い、本人になりすまして不正行為を行う。"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b20b290","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「破壊」に最も適する説明はどれか。","answer":"データやプログラムの削除、ハードディスクの初期化などを行う。","choices":["管理者の許可なしに、データの書き換えをする。","遠隔地からのコンピュータへの不正侵入、自動起動などの行為を行う。","利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。","データやプログラムの削除、ハードディスクの初期化などを行う。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bw4ccgx","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「クロスサイトスクリプティング」に最も適する説明はどれか。","answer":"SNSや掲示板などのように、利用者の入力内容や操作内容に応じて表示が変化する動的なWebページやWebアプリケーションの脆弱性を悪用した攻撃方法のこと。","choices":["Webサイトを閲覧した際などに、利用者が知らないうちに強制的にマルウェアをダウンロードし、インストールする攻撃方法のこと。","利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。","不正アクセスを行う際の中継地点として他人のコンピュータを使用する。","SNSや掲示板などのように、利用者の入力内容や操作内容に応じて表示が変化する動的なWebページやWebアプリケーションの脆弱性を悪用した攻撃方法のこと。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b5ajj4i","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「不正プログラムの埋め込み」に最も適する説明はどれか。","answer":"利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。","choices":["遠隔地からのコンピュータへの不正侵入、自動起動などの行為を行う。","不正アクセスを行う際の中継地点として他人のコンピュータを使用する。","Webサイトを閲覧した際などに、利用者が知らないうちに強制的にマルウェアをダウンロードし、インストールする攻撃方法のこと。","利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bbqorgu","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「踏み台」に最も適する説明はどれか。","answer":"不正アクセスを行う際の中継地点として他人のコンピュータを使用する。踏み台に利用されたコンピュータは、所有者の意図に反して、本人の知らない間に不正行為に加担させられてしまう。","choices":["遠隔地からのコンピュータへの不正侵入、自動起動などの行為を行う。","利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。","SNSや掲示板などのように、利用者の入力内容や操作内容に応じて表示が変化する動的なWebページやWebアプリケーションの脆弱性を悪用した攻撃方法のこと。","不正アクセスを行う際の中継地点として他人のコンピュータを使用する。踏み台に利用されたコンピュータは、所有者の意図に反して、本人の知らない間に不正行為に加担させられてしまう。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b654fyb","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「なりすまし」に最も適する説明はどれか。","answer":"別の個人を装い、本人になりすまして不正行為を行う。","choices":["ネットワークを流れるデータや保存されているデータを不正に入手する。","管理者の許可なしに、データの書き換えをする。","コンピュータ内の任意の情報を、情報の所有者の意図に反して、インターネット上に漏えいさせる。","別の個人を装い、本人になりすまして不正行為を行う。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bjal8mc","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「盗聴」に最も適する説明はどれか。","answer":"ネットワークを流れるデータや保存されているデータを不正に入手する。","choices":["コンピュータ内の任意の情報を、情報の所有者の意図に反して、インターネット上に漏えいさせる。","管理者の許可なしに、データの書き換えをする。","別の個人を装い、本人になりすまして不正行為を行う。","ネットワークを流れるデータや保存されているデータを不正に入手する。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bs6lnva","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「ドライブバイダウンロード」に最も適する説明はどれか。","answer":"Webサイトを閲覧した際などに、利用者が知らないうちに強制的にマルウェアをダウンロードし、インストールする攻撃方法のこと。","choices":["SNSや掲示板などのように、利用者の入力内容や操作内容に応じて表示が変化する動的なWebページやWebアプリケーションの脆弱性を悪用した攻撃方法のこと。","利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。","不正アクセスを行う際の中継地点として他人のコンピュータを使用する。","Webサイトを閲覧した際などに、利用者が知らないうちに強制的にマルウェアをダウンロードし、インストールする攻撃方法のこと。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bptsfm3","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"「コンピュータの不正使用」に最も適する説明はどれか。","answer":"遠隔地からのコンピュータへの不正侵入、自動起動などの行為を行う。","choices":["利用者の知らない間に情報を入手して外部へ送信したり、ファイルを破壊したりするなどの不正プログラムを埋め込む行為を行う。","不正アクセスを行う際の中継地点として他人のコンピュータを使用する。","データやプログラムの削除、ハードディスクの初期化などを行う。","遠隔地からのコンピュータへの不正侵入、自動起動などの行為を行う。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8by7y0md","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"侵入者による情報資産の盗み見やコピーなどの犯罪行為、災害、盗難、損傷、妨害などを防止するために、施設・設備や装置などに施すセキュリティ対策のことを（①）という。①に当てはまる用語はどれか。","answer":"物理的セキュリティ対策","choices":["物理的セキュリティ対策","入退室管理","監視カメラ","フェールセーフ"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bmn0z6v","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"重要な情報資産が大量に保管されている情報システム室は、（②）や（③）により厳重に管理する必要がある。②に当てはまる用語はどれか。","answer":"入退室管理","choices":["入退室管理","監視カメラ","物理的セキュリティ対策","クリアデスク"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bew3ynb","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"重要な情報資産が大量に保管されている情報システム室は、（②）や（③）により厳重に管理する必要がある。③に当てはまる用語はどれか。","answer":"監視カメラ","choices":["監視カメラ","入退室管理","物理的セキュリティ対策","クリアスクリーン"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b0xhlzr","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報の格納場所や取り扱う領域を機密区分、（④）、（⑤）といった情報機密区分に分割して明確にするべきである。④に当てはまる用語はどれか。","answer":"社外秘","choices":["社外秘","極秘","物理的セキュリティ対策","入退室管理"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8blzv444","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"情報の格納場所や取り扱う領域を機密区分、（④）、（⑤）といった情報機密区分に分割して明確にするべきである。⑤に当てはまる用語はどれか。","answer":"極秘","choices":["極秘","社外秘","監視カメラ","フェールセーフ"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bnx5um0","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"火災や水害などの非常事態が発生した場合は、生命の安全を最優先し、解放するシステムにする。このことを（⑥）という。⑥に当てはまる用語はどれか。","answer":"フェールセーフ","choices":["フェールセーフ","物理的セキュリティ対策","クリアデスク","クリアスクリーン"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bx7y8cs","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"施錠管理をしていても、内部の（⑦）や（⑧）を防止するために、自席の机に置かれているコンピュータや記憶装置などは、帰宅する際にロッカーなどに保管して施錠する。⑦に当てはまる用語はどれか。","answer":"盗難","choices":["盗難","情報漏えい","監視カメラ","入退室管理"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b4nxque","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"施錠管理をしていても、内部の（⑦）や（⑧）を防止するために、自席の机に置かれているコンピュータや記憶装置などは、帰宅する際にロッカーなどに保管して施錠する。⑧に当てはまる用語はどれか。","answer":"情報漏えい","choices":["情報漏えい","盗難","社外秘","極秘"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8b7d3xfi","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"自席の机に置かれているコンピュータや記憶装置などは、帰宅する際にロッカーなどに保管して施錠する（⑨）という対策である。⑨に当てはまる用語はどれか。","answer":"クリアデスク","choices":["クリアデスク","クリアスクリーン","入退室管理","監視カメラ"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bwonmtl","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"自席を離れるときは、作業内容をモニタに表示したままにせず、ロックをかけるなど、ほかの者がコンピュータを操作できないようにする（⑩）という対策である。⑩に当てはまる用語はどれか。","answer":"クリアスクリーン","choices":["クリアスクリーン","クリアデスク","フェールセーフ","物理的セキュリティ対策"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bvy25vr","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"プログラム、データなどのファイルを破壊したり、設計者の意図しない動作をしたりする機能はどれか。","answer":"発病機能","choices":["潜伏機能","発病機能","自己伝染機能"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8be36slb","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"自らをほかのシステムにコピーし、ほかのシステムに伝染する機能はどれか。","answer":"自己伝染機能","choices":["潜伏機能","発病機能","自己伝染機能"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bh2ukbr","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"特定の時刻、一定時間の経過、処理回数などの条件により問題や障害を発生させる機能はどれか。","answer":"潜伏機能","choices":["潜伏機能","発病機能","自己伝染機能"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bxh32lc","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"次のコンピュータに関わる不正の中で、マルウェアではないものを1つ選びなさい。","answer":"ポートスキャン","choices":["コンピュータウイルス","ポートスキャン","キーロガー","ボット"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bfu89tg","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"バックアップ方式に関する次の説明で、増分バックアップに該当するものとして、最も適切なものを1つ選びなさい。ただし、最初のバックアップでは、全てのファイルのバックアップを取得し、OSが管理しているファイル更新を示す情報はリセットされるものとする。","answer":"直前に行ったバックアップの後、ファイル更新を示す情報があるファイルだけをバックアップし、ファイル更新を示す情報はリセットする。","choices":["最初のバックアップの後、ファイル更新を示す情報があるファイルだけをバックアップし、ファイル更新を示す情報は変更しないでそのまま残しておく。","最初のバックアップの後、ファイル更新を示す情報に関わらず、全てのファイルをバックアップし、ファイル更新を示す情報はリセットする。","直前に行ったバックアップの後、ファイル更新を示す情報があるファイルだけをバックアップし、ファイル更新を示す情報はリセットする。","直前に行ったバックアップの後、ファイル更新を示す情報に関わらず、全てのファイルをバックアップし、ファイル更新を示す情報は変更しないでそのまま残しておく。"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcspy8bybnsex","subjectId":"idmxcsleqvsikl0t","type":"choice","question":"IoTデバイス群とそれを管理するIoTサーバで構成されるIoTシステムがある。すべてのIoTデバイスは、同一の鍵を用いて通信の暗号化を行い、IoTサーバではIoTデバイスがもつ鍵とは異なる鍵で通信の復号を行うとき、この暗号化技術として最も適切なものを1つ選びなさい。","answer":"公開鍵暗号方式","choices":["ハッシュ関数","公開鍵暗号方式","共通鍵暗号方式","ブロックチェーン"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsleqvsikl0t"},{"id":"idmxcsr033z40tn2","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"大日本帝国憲法下で法律に基づく限り、個人の権利・自由に対して必要な制限・侵害などをすることができることを何というか。","answer":"法律の留保","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033dqftfc","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"アメリカ・イギリス・中国が、日本軍への無条件降伏勧告を宣言した文書は何か。","answer":"ポツダム宣言","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033kl2zhp","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"連合国軍の最高司令官として日本に赴任したアメリカの軍人は誰か。","answer":"ダグラス・マッカーサー","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033n9mvec","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"すべての人間をかけがえのない個人として尊重することを何というか。","answer":"個人の尊重","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033pisiw8","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"すべての人に保障された基本的人権がぶつかり合ったとき、それを公平に調整するための原理のことを何というか。","answer":"公共の福祉","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033gcoxcj","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"民主主義国家における、軍事に対する政治の支配・統制の原則を何というか。","answer":"文民統制（シビリアン・コントロール）","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033d20th9","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"高度な政治性を持つ国家の行為について、法的な判断が可能であっても、裁判所の司法審査（違憲審査権）の対象から外すという考え方のことを何というか。","answer":"統治行為論","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033x3to3u","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"1978年に、日米で合意された有事の際の指針のことを何というか。","answer":"日米防衛協力のための指針（ガイドライン）","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033h9l755","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"非核三原則として正しいものはどれか。「核兵器を、」に続くものを書きなさい。","answer":"持たず、作らず、持ち込ませず","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033lowflq","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"2001年9月11日に国際テロ組織「アルカイダ」によって引き起こされた、大規模なテロ事件のことを何というか。","answer":"アメリカ同時多発テロ事件（9.11テロ）","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033dhz2kv","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"自国と密接な関係を持つ外国に対する攻撃に対して、実力で共同防衛する権利を何というか。","answer":"集団的自衛権","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033kvttep","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"武力行使の新三要件を書きなさい。","answer":"1. 日本の存立が脅かされ、国民の生命・自由・幸福追求の権利が根底から覆される明白な危険があること。2. その危険を排除するために他に適当な手段がないこと。3. 必要最小限度の実力行使にとどまること。","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033yh6p7a","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"日本と密接な関係にある他国に対する武力攻撃が発生し、その結果として日本の存立が脅かされ、国民の生命や自由、幸福追求の権利が根底から覆される明白な危険がある状態のことを何というか。","answer":"存立危機事態","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr0338kzdat","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"すべての国民が個人として尊重され、幸せを追い求めることができる権利のことを何というか。","answer":"幸福追求権","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033mn84qy","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"靖国神社参拝問題について正しいものを1つ選びなさい。","answer":"首相や閣僚の参拝が政教分離の原則に違反するかが問題となる。","choices":["靖国神社は国が直接運営する国立施設である。","首相や閣僚の参拝が政教分離の原則に違反するかが問題となる。","憲法では神社への参拝が全面的に禁止されている。","靖国神社は裁判所の一部である。"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033l10v00","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"三重県津市が地元神社に対し、地鎮祭の謝礼を公費支出したのは、政教分離の原則に違反するかが争われた訴訟のことを何というか。","answer":"津地鎮祭訴訟","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033njnq2w","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"憲法第21条で保障されており、多くの憲法学者が「人権の女王」として最も大切だと考える自由権は何か。","answer":"表現の自由","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr03395pono","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"罪と刑罰はあらかじめ法律によって定められていなければならないという原則を何というか。","answer":"罪刑法定主義","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033fhvy4f","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"残虐刑について、正しいものを1つ選びなさい。","answer":"残虐な刑罰は禁止されている。","choices":["残虐な刑罰は法律で定めれば認められる。","残虐な刑罰は禁止されている。","残虐な刑罰は裁判官の判断で認められる。","残虐な刑罰は禁止されていない。"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033n981hr","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"憲法第22条で保障されている、自分の職業を自ら選択し、継続する自由を何というか。","answer":"職業選択の自由","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033fi1jvj","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"憲法第24条において、家族生活における両性の本質的平等が保障されているが、これは憲法第14条が禁止しているどの差別に関係しているか。","answer":"性別による差別","choices":["人種差別","信条による差別","性別による差別","社会的身分による差別"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033aa830c","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"職場における性別差別を禁止し、男女平等の機会や待遇を確保するための法律として1985年に制定されたものを何というか。","answer":"男女雇用機会均等法","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033y5d386","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"過去の経緯や社会的・構造的な要因によって不利益を被っているグループに対して、実質的な機会均等を実現するために企業などが自主的・積極的に講じる暫定的な措置を何というか。","answer":"ポジティブ・アクション（積極的改善措置）","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033xgog57","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"人種差別に関して正しいものを1つ選びなさい。","answer":"日本国憲法第14条は人種による差別を禁止している。","choices":["日本国憲法第14条は人種による差別を禁止している。","人種による差別は法律で認められている。","人種差別は日本国憲法では扱われていない。","人種による差別は公務員に対してのみ禁止されている。"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr03372otru","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"障害の有無によって分け隔てられることなく、共生する社会を作ることを目的とした2013年制定の法律は何か。","answer":"障害者差別解消法","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033f8gigf","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"1957～67年にかけて、生活保護費関連で生存権をめぐり起こされた訴訟を何というか。","answer":"朝日訴訟","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033nqeawj","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"次のうち、労働三権としてふさわしくないものを1つ選びなさい。","answer":"生存権","choices":["団結権","団体交渉権","団体行動権","生存権"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033hz7qt1","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"住民が航空機の夜間飛行差し止めを求めた訴訟で、最高裁が人格権・環境権を認めなかった訴訟は何空港で起きたか。","answer":"大阪国際空港（伊丹空港）","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033srnsrd","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"マスメディアを通じて自由に情報を受け取ったり、国家に対して情報の提供を求めたりする権利を何というか。","answer":"知る権利","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033ix2wph","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"サンケイ新聞意見広告事件について、正しいものを1つ選びなさい。","answer":"最高裁は、反論文掲載請求権を認めなかった。","choices":["最高裁は、新聞社に反論文の掲載を強制できると判断した。","最高裁は、反論権を憲法上の権利として認めた。","最高裁は、反論文掲載請求権を認めなかった。","最高裁は、新聞社の報道を全面的に禁止した。"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr0338zkx4o","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"元外務大臣が、三島由紀夫の小説は自分のプライバシーを侵害するとして裁判を起こした事件で、問題となった小説は何か。","answer":"『宴のあと』","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033glux0o","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"『石に泳ぐ魚』事件について、正しいものを1つ選びなさい。","answer":"プライバシーや名誉などの侵害が問題となった。","choices":["プライバシーや名誉などの侵害が問題となった。","著作権侵害だけが問題となった。","労働者の権利が問題となった。","政教分離の原則が問題となった。"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033w2k56j","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"「安楽死や尊厳死は容認されるべきか」という議論は、今日の何という権利を背景に活発になっていると言えるか。","answer":"自己決定権","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033yta90z","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"すべての人間が持つ基本的人権の保障基準を国際的に初めて定めた、歴史的な宣言のことを何というか。","answer":"世界人権宣言","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033ftjb70","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"次のうち、日本が批准している条約はどれか。","answer":"子どもの権利条約","choices":["子どもの権利条約","国際連盟規約","ワルシャワ条約","日独伊三国同盟"],"correctIndex":0,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr0330o5lqd","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"参議院は衆議院に比べ解散がなく、任期も長いため、政党的な利益にとらわれず個々の信念に基づいた議論が求められることから何と呼ばれているか。","answer":"良識の府","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr0330n0fd2","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"次のうち、国会の種類について間違っているものを1つ選びなさい。","answer":"臨時会は必ず毎年1月に召集される。","choices":["常会は毎年1回召集される。","常会の会期は150日である。","特別会は衆議院解散後の総選挙後に召集される。","臨時会は必ず毎年1月に召集される。"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr0334trqj5","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"次のうち、衆議院の優越として間違っているものを1つ選びなさい。","answer":"最高裁判所裁判官の国民審査","choices":["予算の議決","条約の承認","内閣総理大臣の指名","最高裁判所裁判官の国民審査"],"correctIndex":3,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033qtbrx0","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"「国会から信頼された内閣だけが、内閣たりえる」という言葉を残した、世界で初めての議院内閣制を敷いた人物は誰か。","answer":"ウォルポール","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr0338q2hn9","subjectId":"idmxcsqpx8zw2xe2","type":"flashcard","question":"退職した高級官僚が、勤務官庁と関係の深い公社・公団や民間企業の幹部として再就職することを何というか。","answer":"天下り","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033cyrg7l","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"次のうち、独立行政法人ではないものを1つ選びなさい。","answer":"国税庁","choices":["国立公文書館","日本学生支援機構","国税庁","国立科学博物館"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033yiiwra","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"日本の三審制について、間違っているものを1つ選びなさい。","answer":"すべての事件で必ず3回裁判が行われる。","choices":["原則として3回まで裁判を受けられる。","第一審・第二審・第三審がある。","すべての事件で必ず3回裁判が行われる。","冤罪を防ぐ目的もある。"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033bd4bp0","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"次のうち、特別裁判所として間違っているものを1つ選びなさい。","answer":"家庭裁判所","choices":["軍法会議","皇室裁判所","家庭裁判所","いずれも特別裁判所である。"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033qu4t14","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"国民審査について、間違っているものを1つ選びなさい。","answer":"国民が裁判官を直接選挙で選ぶ制度である。","choices":["最高裁判所裁判官が対象となる。","衆議院議員総選挙の際に行われる。","国民が裁判官を直接選挙で選ぶ制度である。","裁判官を辞めさせるべきかどうかを審査する。"],"correctIndex":2,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsr033kn83go","subjectId":"idmxcsqpx8zw2xe2","type":"choice","question":"アメリカの裁判制度について、正しいものを1つ選びなさい。","answer":"陪審制が採用されている。","choices":["裁判官はすべて国民投票で選ばれる。","陪審制が採用されている。","三審制は存在しない。","最高裁判所は存在しない。"],"correctIndex":1,"attempts":0,"correct":0,"unitId":"unit-idmxcsqpx8zw2xe2"},{"id":"idmxcsvx81olmo6v","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"タブレット","answer":"tablet","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengaju769h","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"ノートパソコン","answer":"laptop","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga7ffmkt","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"可能(動)","answer":"enable","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga30bs4v","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"重要な","answer":"prime","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengalxc7a8","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"大臣","answer":"minister","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengalnh8ft","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"～に接続する","answer":"accese","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengajsxd11","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"直接に(動)","answer":"directly","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengaolmita","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"クリック","answer":"click","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga9kdgpx","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"~できるようにする","answer":"enable ~ to do","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga8gbvi1","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"連絡を取り続ける","answer":"keep in touch with","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengawdhuuu","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"~と連絡を取る","answer":"get in contact with ~","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengaynxufr","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"リスク","answer":"risk","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga5ie080","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"ウイルス","answer":"virus","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengaqkn95l","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"検索ソフト","answer":"browser","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengaxmut6t","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"広告","answer":"ad","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga6zlw3v","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"～を監視する","answer":"monitor","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengaiwz0xl","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"～するときはいつでも","answer":"whenever","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengapgdqa3","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"漂う","answer":"drift","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengamnwv5t","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"近づかないでいる","answer":"keep away","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengas2negq","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"(電気の)器具","answer":"appliance","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengahow7kn","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"命令","answer":"command","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengavpdgho","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"自立して","answer":"autonomously","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengadbuu1w","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"データ","answer":"data","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctenga1vor9k","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"感知装置","answer":"sensor","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengalgbn0p","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"医療の","answer":"medical","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengay0ija3","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"異常な","answer":"unusual","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengawf1yy8","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"自動的に","answer":"automatically","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbtggynh","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"知らせる","answer":"notify","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbmdwxhn","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"現代の","answer":"modern","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbeazr1b","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"~のように思われる","answer":"seem","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbgjf9fh","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"経済上の","answer":"economic","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbud4v6r","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"自立した","answer":"autonomous","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbsb6ogi","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"高齢化している","answer":"aging","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbtmvxl9","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"遠く離れた","answer":"remote","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbhghakc","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"ロボットの","answer":"robotic","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb9e38o0","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"手術(全体)","answer":"surgery","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb9ohxoh","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"手術(1回)","answer":"operation","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb4aelup","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"手術の","answer":"surgical","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb9h8osa","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"田舎の","answer":"rural","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbul6iy6","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"創造性","answer":"creativity","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbjbfr7j","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"互いに親密な","answer":"tight-knit","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb2tnewm","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"移民","answer":"immigrant","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb76nq98","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"複数の","answer":"multi-","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengba7tdkc","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"世代の","answer":"generational","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb7695d3","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"脂っこい","answer":"fatty","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengbthgq5q","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"協力的な","answer":"supportive","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb14dijz","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"効果","answer":"effect","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengba0r5zj","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"ついに","answer":"eventually","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengb2de829","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"事件","answer":"incident","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"},{"id":"idmxctengblcyhhw","subjectId":"idmxcsvgu5x2xfyq","type":"flashcard","question":"~の終わりまでに","answer":"by the end of","choices":[],"correctIndex":-1,"attempts":0,"correct":0,"unitId":"unit-idmxcsvgu5x2xfyq"}],"studySeconds":{"idmxcsleqvsikl0t":0,"idmxcsqpx8zw2xe2":0,"idmxcsvgu5x2xfyq":0},"units":[{"id":"unit-idmxcsleqvsikl0t","subjectId":"idmxcsleqvsikl0t","name":"まとめ"},{"id":"unit-idmxcsqpx8zw2xe2","subjectId":"idmxcsqpx8zw2xe2","name":"まとめ"},{"id":"unit-idmxcsvgu5x2xfyq","subjectId":"idmxcsvgu5x2xfyq","name":"まとめ"}]};
+var state = { version: 1, subjects: [], units: [], problems: [] };
 var selectedSubjectId = null;
+var selectedUnitId = null;
 var currentScreen = "study";
 var lastType = "flashcard";
 var lastChoiceCount = 4;
 var dirty = false;
 
 var studyQueue = [], studyIndex = 0, studyAnswered = false;
+var studyWrongIds = [];
 
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; setTimeout(function(){ t.style.display="none"; }, 2600); }
+var pendingConfirm = null;
+function openConfirm(message, onOk){
+  pendingConfirm = onOk;
+  document.getElementById("confirmMsg").textContent = message;
+  document.getElementById("confirmOverlay").hidden = false;
+  document.getElementById("btnConfirmCancel").focus();
+}
+function closeConfirm(){
+  pendingConfirm = null;
+  document.getElementById("confirmOverlay").hidden = true;
+}
+document.getElementById("btnConfirmCancel").addEventListener("click", closeConfirm);
+document.getElementById("btnConfirmOk").addEventListener("click", function(){
+  var cb = pendingConfirm;
+  closeConfirm();
+  if(cb) cb();
+});
+document.getElementById("confirmOverlay").addEventListener("click", function(e){ if(e.target === this) closeConfirm(); });
+
+/* ---------- 表示モード（テーマ） ---------- */
+var themeMode = "system";
+function applyTheme(mode){
+  themeMode = mode;
+  document.documentElement.setAttribute("data-theme", mode);
+  document.documentElement.style.colorScheme = (mode === "light") ? "light" : (mode === "dark") ? "dark" : "light dark";
+  document.querySelectorAll("#themeSeg button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-theme-mode") === mode); });
+  var label = (mode === "light") ? "ライトモード" : (mode === "dark") ? "ダークモード" : "端末に合わせる";
+  document.getElementById("themeStatus").textContent = "現在：" + label;
+}
+document.querySelectorAll("#themeSeg button").forEach(function(b){
+  b.addEventListener("click", function(){ applyTheme(b.getAttribute("data-theme-mode")); });
+});
+function updateSettingsInfo(){
+  var el = document.getElementById("settingsDataInfo");
+  if(el) el.textContent = "現在のデータ：教科 " + state.subjects.length + "件 ・ 単元 " + state.units.length + "件 ・ 問題 " + state.problems.length + "問";
+}
 function problemsOf(sid){ return state.problems.filter(function(p){ return p.subjectId===sid; }); }
+function unitsOf(sid){ return state.units.filter(function(u){ return u.subjectId===sid; }); }
+function problemsOfUnit(unid){ return state.problems.filter(function(p){ return p.unitId===unid; }); }
+function currentUnit(){ return state.units.find(function(x){ return x.id===selectedUnitId; }) || null; }
 function statusOf(p){ if(!p.attempts) return "mada"; return (p.correct*2 > p.attempts) ? "perfect" : "miss"; }
 function statusLabel(st){ return st==="perfect" ? "完璧" : st==="miss" ? "ミス" : "まだ"; }
 function setStatus(msg, unsaved){
@@ -267,14 +372,40 @@ function markDirty(){
 }
 function currentSubject(){ return state.subjects.find(function(x){ return x.id===selectedSubjectId; }) || null; }
 
+/* 旧形式（単元なし）のデータも読み込めるよう整える：各教科に受け皿の単元「まとめ」を用意し、単元のない問題をそこへ入れる */
+function normalizeData(data){
+  var st = { version: 1, subjects: (data && data.subjects) || [], units: (data && Array.isArray(data.units)) ? data.units : [], problems: (data && data.problems) || [] };
+  st.units = st.units.filter(function(u){ return u && u.id && st.subjects.some(function(s){ return s.id===u.subjectId; }); });
+  st.subjects.forEach(function(s){
+    if(!unitsOfIn(st, s.id).length) st.units.push({ id: uid(), subjectId: s.id, name: "まとめ" });
+  });
+  st.problems.forEach(function(p){
+    if(p.attempts==null){ p.attempts=0; p.correct=0; }
+    var ok = p.unitId && st.units.some(function(u){ return u.id===p.unitId && u.subjectId===p.subjectId; });
+    if(!ok){
+      var def = st.units.find(function(u){ return u.subjectId===p.subjectId; });
+      p.unitId = def ? def.id : null;
+    }
+  });
+  return st;
+}
+function unitsOfIn(st, sid){ return st.units.filter(function(u){ return u.subjectId===sid; }); }
+function ensureSelection(){
+  if(!state.subjects.some(function(s){ return s.id===selectedSubjectId; })) selectedSubjectId = state.subjects.length ? state.subjects[0].id : null;
+  var us = selectedSubjectId ? unitsOf(selectedSubjectId) : [];
+  if(!us.some(function(u){ return u.id===selectedUnitId; })) selectedUnitId = us.length ? us[0].id : null;
+}
+
 /* ---------- 画面切り替え ---------- */
 function showScreen(k){
   currentScreen = k;
   document.querySelectorAll(".tabbar button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-screen")===k); });
-  ["study","list","add","stats"].forEach(function(s){ document.getElementById("screen-"+s).hidden = (s!==k); });
+  ["study","list","add","settings"].forEach(function(s){ document.getElementById("screen-"+s).hidden = (s!==k); });
+  document.getElementById("subjBar").hidden = (k==="settings");
+  if(k==="settings"){ document.getElementById("unitBar").hidden = true; } else { renderUnits(); }
   if(k==="study") renderStudy();
   if(k==="list") renderList();
-  if(k==="stats") renderStats();
+  if(k==="settings") updateSettingsInfo();
   window.scrollTo(0,0);
 }
 document.querySelectorAll(".tabbar button").forEach(function(b){
@@ -285,48 +416,101 @@ document.querySelectorAll(".tabbar button").forEach(function(b){
 function renderSubjects(){
   var box = document.getElementById("subjChips");
   var html = state.subjects.map(function(s){
-    return '<button class="schip' + (s.id===selectedSubjectId?" active":"") + '" data-subject="' + s.id + '">' + esc(s.name) + '</button>';
+    return '<span class="chip-wrap"><button class="schip' + (s.id===selectedSubjectId?" active":"") + '" data-subject="' + s.id + '">' + esc(s.name) + '</button><button class="chip-x" type="button" data-del-subject-chip="' + s.id + '" aria-label="教科「' + esc(s.name) + '」を削除" title="この教科を削除">×</button></span>';
   }).join("");
   html += '<button class="schip add" id="chipAddSubject">＋ 教科を追加</button>';
   box.innerHTML = html;
   box.querySelectorAll("[data-subject]").forEach(function(el){
     el.addEventListener("click", function(){ selectSubject(el.getAttribute("data-subject")); });
   });
+  box.querySelectorAll("[data-del-subject-chip]").forEach(function(el){
+    el.addEventListener("click", function(){ deleteSubject(el.getAttribute("data-del-subject-chip")); });
+  });
   document.getElementById("chipAddSubject").addEventListener("click", function(){
     document.getElementById("subjAddRow").hidden = false;
     document.getElementById("newSubjectName").focus();
   });
-  renderSubjectManage();
+  renderUnits();
+  renderAddTarget();
 }
-function renderSubjectManage(){
-  var box = document.getElementById("subjectManage");
-  if(!state.subjects.length){ box.innerHTML = '<p class="hint" style="margin:0">まだ教科がありません。上の「＋ 教科を追加」から作ってください。</p>'; return; }
-  box.innerHTML = state.subjects.map(function(s){
-    return '<div class="manage-row"><span class="mname">' + esc(s.name) + '</span><span class="mmeta">' + problemsOf(s.id).length + '問</span><button class="btn small danger" data-del-subject="' + s.id + '">削除</button></div>';
-  }).join("");
-  box.querySelectorAll("[data-del-subject]").forEach(function(b){
-    b.addEventListener("click", function(){ deleteSubject(b.getAttribute("data-del-subject")); });
+function deleteUnit(id){
+  var u = state.units.find(function(x){ return x.id===id; });
+  if(!u) return;
+  var n = problemsOfUnit(id).length;
+  openConfirm("単元「" + u.name + "」を本当に削除しますか？\n中の問題（" + n + "問）もすべて削除されます。この操作は元に戻せません。", function(){
+    state.units = state.units.filter(function(x){ return x.id!==id; });
+    state.problems = state.problems.filter(function(p){ return p.unitId!==id; });
+    if(selectedUnitId===id){ var us = unitsOf(selectedSubjectId); selectedUnitId = us.length ? us[0].id : null; }
+    studyQueue = []; studyIndex = 0; studyWrongIds = [];
+    markDirty(); toast("単元「" + u.name + "」を削除しました"); renderAll();
+    if(currentScreen==="study") renderStudy();
   });
 }
+
+/* ---------- 単元 ---------- */
+function renderUnits(){
+  var bar = document.getElementById("unitBar");
+  var s = currentSubject();
+  if(!s || currentScreen==="settings"){ bar.hidden = true; return; }
+  bar.hidden = false;
+  var box = document.getElementById("unitChips");
+  var html = unitsOf(s.id).map(function(u){
+    return '<span class="chip-wrap"><button class="uchip' + (u.id===selectedUnitId?" active":"") + '" data-unit="' + u.id + '">' + esc(u.name) + '（' + problemsOfUnit(u.id).length + '）</button><button class="chip-x" type="button" data-del-unit-chip="' + u.id + '" aria-label="単元「' + esc(u.name) + '」を削除" title="この単元を削除">×</button></span>';
+  }).join("");
+  html += '<button class="uchip add" id="chipAddUnit">＋ 単元を追加</button>';
+  box.innerHTML = html;
+  box.querySelectorAll("[data-unit]").forEach(function(el){
+    el.addEventListener("click", function(){ selectUnit(el.getAttribute("data-unit")); });
+  });
+  box.querySelectorAll("[data-del-unit-chip]").forEach(function(el){
+    el.addEventListener("click", function(){ deleteUnit(el.getAttribute("data-del-unit-chip")); });
+  });
+  document.getElementById("chipAddUnit").addEventListener("click", function(){
+    document.getElementById("unitAddRow").hidden = false;
+    document.getElementById("newUnitName").focus();
+  });
+}
+function selectUnit(id){
+  selectedUnitId = id; studyQueue = []; studyIndex = 0; studyWrongIds = [];
+  renderUnits(); renderList(); renderAddTarget();
+  if(currentScreen==="study") renderStudy();
+}
+function renderAddTarget(){
+  var el = document.getElementById("addTarget");
+  if(!el) return;
+  var s = currentSubject(), u = currentUnit();
+  el.textContent = (s && u) ? "追加先：" + s.name + " ＞ " + u.name : "追加先：上のチップで教科と単元を選んでください。";
+}
 function selectSubject(id){
-  selectedSubjectId = id; studyQueue = []; studyIndex = 0;
+  selectedSubjectId = id;
+  var us = unitsOf(id);
+  selectedUnitId = us.length ? us[0].id : null;
+  studyQueue = []; studyIndex = 0; studyWrongIds = [];
   renderSubjects(); renderList();
   if(currentScreen==="study") renderStudy();
 }
 function deleteSubject(id){
   var s = state.subjects.find(function(x){ return x.id===id; });
-  state.subjects = state.subjects.filter(function(x){ return x.id!==id; });
-  state.problems = state.problems.filter(function(p){ return p.subjectId!==id; });
-  if(selectedSubjectId===id) selectedSubjectId = state.subjects.length ? state.subjects[0].id : null;
-  markDirty(); toast("教科「" + (s?s.name:"") + "」を削除しました"); renderAll();
-  if(currentScreen==="study") renderStudy();
+  if(!s) return;
+  var n = problemsOf(id).length;
+  openConfirm("教科「" + s.name + "」を本当に削除しますか？\n中の単元と問題（" + n + "問）もすべて削除されます。この操作は元に戻せません。", function(){
+    state.subjects = state.subjects.filter(function(x){ return x.id!==id; });
+    state.problems = state.problems.filter(function(p){ return p.subjectId!==id; });
+    state.units = state.units.filter(function(u){ return u.subjectId!==id; });
+    ensureSelection();
+    studyQueue = []; studyIndex = 0; studyWrongIds = [];
+    markDirty(); toast("教科「" + s.name + "」を削除しました"); renderAll();
+    if(currentScreen==="study") renderStudy();
+  });
 }
 document.getElementById("btnAddSubject").addEventListener("click", function(){
   var inp = document.getElementById("newSubjectName"); var name = inp.value.trim();
   if(!name){ toast("教科名を入力してください"); return; }
   var s = { id: uid(), name: name };
   state.subjects.push(s);
-  selectedSubjectId = s.id; inp.value = "";
+  var du = { id: uid(), subjectId: s.id, name: "まとめ" };
+  state.units.push(du);
+  selectedSubjectId = s.id; selectedUnitId = du.id; inp.value = "";
   document.getElementById("subjAddRow").hidden = true;
   markDirty(); toast("教科を追加しました"); renderAll();
   if(currentScreen==="study") renderStudy();
@@ -336,31 +520,111 @@ document.getElementById("btnCancelSubject").addEventListener("click", function()
   document.getElementById("newSubjectName").value = "";
 });
 document.getElementById("newSubjectName").addEventListener("keydown", function(e){ if(e.key==="Enter") document.getElementById("btnAddSubject").click(); });
+document.getElementById("btnAddUnit").addEventListener("click", function(){
+  var inp = document.getElementById("newUnitName"); var name = inp.value.trim();
+  if(!currentSubject()){ toast("先に教科を選んでください"); return; }
+  if(!name){ toast("単元名を入力してください"); return; }
+  var u = { id: uid(), subjectId: selectedSubjectId, name: name };
+  state.units.push(u);
+  selectedUnitId = u.id; inp.value = "";
+  document.getElementById("unitAddRow").hidden = true;
+  studyQueue = []; studyIndex = 0; studyWrongIds = [];
+  markDirty(); toast("単元を追加しました"); renderAll();
+  if(currentScreen==="study") renderStudy();
+});
+document.getElementById("btnCancelUnit").addEventListener("click", function(){
+  document.getElementById("unitAddRow").hidden = true;
+  document.getElementById("newUnitName").value = "";
+});
+document.getElementById("newUnitName").addEventListener("keydown", function(e){ if(e.key==="Enter") document.getElementById("btnAddUnit").click(); });
 
 /* ---------- 一覧 ---------- */
 function renderList(){
   var countEl = document.getElementById("listCount");
+  var hintEl = document.getElementById("listHint");
   var list = document.getElementById("problemList");
   var s = currentSubject();
-  if(!s){ countEl.textContent = ""; list.innerHTML = '<div class="empty">教科がありません。<br>上の「＋ 教科を追加」から作ってください。</div>'; return; }
-  var ps = problemsOf(s.id);
+  if(!s){ countEl.textContent = ""; hintEl.hidden = true; list.innerHTML = '<div class="empty">教科がありません。<br>上の「＋ 教科を追加」から作ってください。</div>'; return; }
+  var u = currentUnit();
+  if(!u){ countEl.textContent = s.name; hintEl.hidden = true; list.innerHTML = '<div class="empty">この教科にはまだ単元がありません。<br>上の「＋ 単元を追加」から作ってください。</div>'; return; }
+  var ps = problemsOfUnit(u.id);
   var c = { mada:0, perfect:0, miss:0 };
   ps.forEach(function(p){ c[statusOf(p)]++; });
-  countEl.textContent = s.name + "：全" + ps.length + "問（まだ " + c.mada + " ・ 完璧 " + c.perfect + " ・ ミス " + c.miss + "）";
-  if(!ps.length){ list.innerHTML = '<div class="empty">この教科にはまだ問題がありません。<br><button class="btn primary" onclick="showScreen(\'add\')">問題を追加する</button></div>'; return; }
+  countEl.textContent = s.name + " ＞ " + u.name + "：全" + ps.length + "問（まだ " + c.mada + " ・ 完璧 " + c.perfect + " ・ ミス " + c.miss + "）";
+  hintEl.hidden = !ps.length;
+  if(!ps.length){ list.innerHTML = '<div class="empty">この単元にはまだ問題がありません。<br><button class="btn primary" id="btnListAddProblem" type="button">問題を追加する</button></div>'; var lb = document.getElementById("btnListAddProblem"); if(lb) lb.addEventListener("click", function(){ showScreen("add"); }); return; }
   list.innerHTML = ps.map(function(p){
     var st = statusOf(p);
     var detail = "";
     if(p.type==="choice"){ detail = p.choices.map(function(ch,i){ return (i===p.correctIndex ? "◎ " : "・ ") + esc(ch); }).join("<br>"); }
-    else { detail = "答え：" + esc(p.answer); }
+    else { detail = esc(p.answer); }
     return '<div class="pitem"><div class="meta"><span class="badge type">' + (p.type==="choice"?"選択式":"単語帳・記述") + '</span><span class="badge ' + st + '">' + statusLabel(st) + '</span><span class="hint">' + (p.attempts? ("解いた " + p.attempts + "回 ・ 正解 " + p.correct) : "未挑戦") + '</span></div>' +
-      '<div class="q">' + esc(p.question) + '</div><div class="a">' + detail + '</div>' +
-      '<div class="row"><button class="btn small danger" data-del-problem="' + p.id + '">削除</button></div></div>';
+      '<div class="q">' + esc(p.question) + '</div>' +
+      '<div class="a" data-answer hidden><span class="ans-label">答え</span><br>' + detail + '</div>' +
+      '<div class="row"><button class="btn small" data-toggle-answer type="button">答えを見る</button><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" data-edit-problem="' + p.id + '" type="button">編集</button><button class="btn small danger" data-del-problem="' + p.id + '" type="button">削除</button></span></div>' +
+      '<div class="edit-zone" data-edit-zone hidden></div></div>';
   }).join("");
+  list.querySelectorAll("[data-toggle-answer]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var item = b.closest(".pitem");
+      var ans = item ? item.querySelector("[data-answer]") : null;
+      if(!ans) return;
+      ans.hidden = !ans.hidden;
+      b.textContent = ans.hidden ? "答えを見る" : "答えを隠す";
+    });
+  });
   list.querySelectorAll("[data-del-problem]").forEach(function(b){
     b.addEventListener("click", function(){
       state.problems = state.problems.filter(function(p){ return p.id !== b.getAttribute("data-del-problem"); });
       markDirty(); renderAll();
+    });
+  });
+  list.querySelectorAll("[data-edit-problem]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pid = b.getAttribute("data-edit-problem");
+      var item = b.closest(".pitem");
+      if(!item) return;
+      var zone = item.querySelector("[data-edit-zone]");
+      if(!zone) return;
+      if(!zone.hidden){ zone.hidden = true; zone.innerHTML = ""; b.textContent = "編集"; return; }
+      var prob = state.problems.find(function(x){ return x.id === pid; });
+      if(!prob) return;
+      b.textContent = "編集を閉じる";
+      var html = "";
+      if(prob.type === "choice"){
+        html = '<label class="flabel">問題文</label><textarea data-edit-q>' + esc(prob.question) + '</textarea>' +
+          '<label class="flabel">選択肢（正解にチェック）</label>' +
+          prob.choices.map(function(c, ci){
+            return '<div class="choice-row"><label><input type="radio" name="edit-correct-' + prob.id + '"' + (ci === prob.correctIndex ? " checked" : "") + '> 正解</label><input type="text" data-edit-choice value="' + esc(c) + '"></div>';
+          }).join("") +
+          '<p class="hint" data-edit-msg role="status"></p><div class="edit-actions"><button class="btn primary" data-edit-save type="button">保存する</button><button class="btn" data-edit-cancel type="button">キャンセル</button></div>';
+      } else {
+        html = '<label class="flabel">問題文</label><textarea data-edit-q>' + esc(prob.question) + '</textarea>' +
+          '<label class="flabel">答え</label><input type="text" data-edit-a value="' + esc(prob.answer) + '">' +
+          '<p class="hint" data-edit-msg role="status"></p><div class="edit-actions"><button class="btn primary" data-edit-save type="button">保存する</button><button class="btn" data-edit-cancel type="button">キャンセル</button></div>';
+      }
+      zone.innerHTML = html;
+      zone.hidden = false;
+      zone.querySelector("[data-edit-cancel]").addEventListener("click", function(){ zone.hidden = true; zone.innerHTML = ""; b.textContent = "編集"; });
+      zone.querySelector("[data-edit-save]").addEventListener("click", function(){
+        var msg = zone.querySelector("[data-edit-msg]");
+        var qv = zone.querySelector("[data-edit-q]").value.trim();
+        if(!qv){ msg.textContent = "問題文を入力してください。"; return; }
+        if(prob.type === "choice"){
+          var inputs = zone.querySelectorAll("[data-edit-choice]");
+          var chs = [], ci = -1;
+          inputs.forEach(function(inp, i){ chs.push(inp.value.trim()); var row = inp.closest(".choice-row"); var r = row ? row.querySelector('input[type="radio"]') : null; if(r && r.checked) ci = i; });
+          if(chs.some(function(c){ return !c; }) || ci < 0){ msg.textContent = "選択肢をすべて入力し、正解にチェックを入れてください。"; return; }
+          prob.question = qv; prob.choices = chs; prob.correctIndex = ci; prob.answer = chs[ci];
+        } else {
+          var av = zone.querySelector("[data-edit-a]").value.trim();
+          if(!av){ msg.textContent = "答えを入力してください。"; return; }
+          prob.question = qv; prob.answer = av;
+        }
+        studyQueue = []; studyIndex = 0; studyWrongIds = [];
+        markDirty(); toast("問題を編集しました"); renderAll();
+      });
+      var qEl = zone.querySelector("[data-edit-q]"); if(qEl) qEl.focus();
     });
   });
 }
@@ -397,24 +661,24 @@ setFormType(lastType);
 buildFormChoices();
 document.getElementById("btnSaveOne").addEventListener("click", function(){
   var msg = document.getElementById("createMsg");
-  if(!selectedSubjectId){ toast("先に教科を選んでください"); return; }
+  if(!selectedUnitId){ toast("先に教科と単元を選んでください"); return; }
   var q = document.getElementById("fQuestion").value.trim();
   if(lastType==="flashcard"){
     var a = document.getElementById("fAnswer").value.trim();
     if(!q || !a){ msg.textContent = "問題文と答えの両方を入力してください。"; return; }
-    state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "flashcard", question: q, answer: a, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
+    state.problems.push({ id: uid(), subjectId: selectedSubjectId, unitId: selectedUnitId, type: "flashcard", question: q, answer: a, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
   } else {
     var rows = document.querySelectorAll("#fChoices .choice-row");
     var choices = [], ci = -1;
     rows.forEach(function(r,i){ choices.push(r.querySelector('input[type="text"]').value.trim()); if(r.querySelector('input[type="radio"]').checked) ci = i; });
     if(!q || choices.some(function(c){ return !c; }) || ci<0){ msg.textContent = "問題文と選択肢をすべて入力し、正解にチェックを入れてください。"; return; }
-    state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "choice", question: q, answer: choices[ci], choices: choices, correctIndex: ci, attempts: 0, correct: 0 });
+    state.problems.push({ id: uid(), subjectId: selectedSubjectId, unitId: selectedUnitId, type: "choice", question: q, answer: choices[ci], choices: choices, correctIndex: ci, attempts: 0, correct: 0 });
   }
   document.getElementById("fQuestion").value = "";
   document.getElementById("fAnswer").value = "";
   document.querySelectorAll("#fChoices input[type='text']").forEach(function(i){ i.value = ""; });
   markDirty();
-  msg.textContent = "追加しました。この教科は全" + problemsOf(selectedSubjectId).length + "問です。続けて追加できます。";
+  msg.textContent = "追加しました。この単元は全" + problemsOfUnit(selectedUnitId).length + "問です。続けて追加できます。";
   toast("問題を追加しました");
   renderSubjects(); renderList();
 });
@@ -648,7 +912,7 @@ document.getElementById("btnClearPaste").addEventListener("click", function(){
   document.getElementById("pasteInput").value = ""; document.getElementById("pasteMsg").textContent = ""; parsedItems = []; renderPastePreview();
 });
 document.getElementById("btnAddParsed").addEventListener("click", function(){
-  if(!selectedSubjectId){ toast("先に教科を選んでください"); return; }
+  if(!selectedUnitId){ toast("先に教科と単元を選んでください"); return; }
   syncParsedFromDom();
   var valid = parsedItems.filter(function(it){
     if(!it.question) return false;
@@ -658,9 +922,9 @@ document.getElementById("btnAddParsed").addEventListener("click", function(){
   if(!valid.length){ toast("追加できる問題がありません"); return; }
   valid.forEach(function(it){
     if(it.type === "choice"){
-      state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "choice", question: it.question, answer: it.choices[it.correctIndex], choices: it.choices.slice(), correctIndex: it.correctIndex, attempts: 0, correct: 0 });
+      state.problems.push({ id: uid(), subjectId: selectedSubjectId, unitId: selectedUnitId, type: "choice", question: it.question, answer: it.choices[it.correctIndex], choices: it.choices.slice(), correctIndex: it.correctIndex, attempts: 0, correct: 0 });
     } else {
-      state.problems.push({ id: uid(), subjectId: selectedSubjectId, type: "flashcard", question: it.question, answer: it.answer, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
+      state.problems.push({ id: uid(), subjectId: selectedSubjectId, unitId: selectedUnitId, type: "flashcard", question: it.question, answer: it.answer, choices: [], correctIndex: -1, attempts: 0, correct: 0 });
     }
   });
   markDirty();
@@ -682,17 +946,28 @@ function renderStudy(){
     });
     return;
   }
-  var ps = problemsOf(s.id);
+  var u = currentUnit();
+  if(!u){
+    area.innerHTML = '<div class="empty">「' + esc(s.name) + '」にはまだ単元がありません。<br><button class="btn primary" id="btnStudyAddUnit" type="button">単元を追加する</button></div>';
+    document.getElementById("btnStudyAddUnit").addEventListener("click", function(){
+      document.getElementById("unitAddRow").hidden = false;
+      document.getElementById("newUnitName").focus();
+      window.scrollTo(0,0);
+    });
+    return;
+  }
+  var ps = problemsOfUnit(u.id);
   if(!ps.length){
-    area.innerHTML = '<div class="empty">「' + esc(s.name) + '」にはまだ問題がありません。<br><button class="btn primary" onclick="showScreen(\'add\')">問題を追加する</button></div>';
+    area.innerHTML = '<div class="empty">「' + esc(s.name) + ' ＞ ' + esc(u.name) + '」にはまだ問題がありません。<br><button class="btn primary" id="btnStudyAddProblem" type="button">問題を追加する</button></div>';
+    document.getElementById("btnStudyAddProblem").addEventListener("click", function(){ showScreen("add"); });
     return;
   }
   if(!studyQueue.length || studyIndex >= studyQueue.length){
-    area.innerHTML = '<div class="study-card"><p class="sq center">' + esc(s.name) + '：' + ps.length + '問</p><p class="hint">シャッフルして1問ずつ出します。</p><button class="btn primary big" id="btnStartStudy" style="margin-top:14px">勉強をはじめる</button></div>';
+    area.innerHTML = '<div class="study-card"><p class="sq center">' + esc(s.name) + ' ＞ ' + esc(u.name) + '：' + ps.length + '問</p><p class="hint">シャッフルして1問ずつ出します。</p><button class="btn primary big" id="btnStartStudy" style="margin-top:14px">勉強をはじめる</button></div>';
     document.getElementById("btnStartStudy").addEventListener("click", function(){
       studyQueue = ps.slice();
       for(var i=studyQueue.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var tmp = studyQueue[i]; studyQueue[i]=studyQueue[j]; studyQueue[j]=tmp; }
-      studyIndex = 0; renderStudyCard();
+      studyIndex = 0; studyWrongIds = []; renderStudyCard();
     });
     return;
   }
@@ -747,6 +1022,7 @@ function judge(p, ok){
 function recordResult(p, ok){
   var real = state.problems.find(function(x){ return x.id===p.id; });
   if(real){ real.attempts++; if(ok) real.correct++; p.attempts = real.attempts; p.correct = real.correct; }
+  if(!ok && studyWrongIds.indexOf(p.id) < 0) studyWrongIds.push(p.id);
   markDirty();
   renderSubjects(); renderList();
 }
@@ -754,20 +1030,37 @@ function nextProblem(){
   studyIndex++;
   if(studyIndex >= studyQueue.length){
     var area = document.getElementById("studyArea");
-    area.innerHTML = '<div class="study-card"><p class="sq center">おつかれさま！<br>全部解き終わりました</p><button class="btn primary big" id="btnAgain" style="margin-top:14px">もう一度解く</button></div>';
-    document.getElementById("btnAgain").addEventListener("click", function(){ studyQueue = []; renderStudy(); });
+    var total = studyQueue.length;
+    var wrongIds = studyWrongIds.slice();
+    var wrongCount = wrongIds.length;
+    var correctCount = Math.max(0, total - wrongCount);
+    var html = '<div class="study-card"><p class="sq center">おつかれさま！<br>全部解き終わりました</p>' +
+      '<p class="result-stats"><strong>' + total + '問</strong> 中 <strong>' + correctCount + '問</strong> 正解' + (wrongCount ? ' ・ <strong>' + wrongCount + '問</strong> 間違い' : '') + '</p>';
+    if(wrongCount){
+      html += '<p class="hint">間違えた問題だけを、もう一度解けます。</p>' +
+        '<button class="btn primary big" id="btnRetryWrong" type="button" style="margin-top:14px">間違えた問題だけもう一度解く（' + wrongCount + '問）</button>' +
+        '<button class="btn big" id="btnAgain" type="button" style="margin-top:10px">最初からもう一度解く</button>';
+    } else {
+      html += '<p class="hint">今回は間違えた問題はありませんでした。よくできました！</p>' +
+        '<button class="btn primary big" id="btnAgain" type="button" style="margin-top:14px">もう一度解く</button>';
+    }
+    html += '<button class="btn big" id="btnGoList" type="button" style="margin-top:10px">一覧で復習する</button></div>';
+    area.innerHTML = html;
+    if(wrongCount){
+      document.getElementById("btnRetryWrong").addEventListener("click", function(){
+        var wrongProblems = wrongIds.map(function(id){ return state.problems.find(function(x){ return x.id === id; }); }).filter(Boolean);
+        if(!wrongProblems.length){ studyQueue = []; studyWrongIds = []; renderStudy(); return; }
+        studyQueue = wrongProblems.slice();
+        for(var i=studyQueue.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var tmp = studyQueue[i]; studyQueue[i]=studyQueue[j]; studyQueue[j]=tmp; }
+        studyIndex = 0; studyWrongIds = []; renderStudyCard();
+        window.scrollTo(0,0);
+      });
+    }
+    document.getElementById("btnAgain").addEventListener("click", function(){ studyQueue = []; studyWrongIds = []; renderStudy(); });
+    document.getElementById("btnGoList").addEventListener("click", function(){ showScreen("list"); });
     renderAll(); return;
   }
   renderStudyCard();
-}
-
-/* ---------- 記録 ---------- */
-function renderStats(){
-  var all = state.problems; var c = { mada:0, perfect:0, miss:0 };
-  all.forEach(function(p){ c[statusOf(p)]++; });
-  document.getElementById("statusSummary").innerHTML = all.length ?
-    '<div class="chips"><span class="chip">全' + all.length + '問</span><span class="chip">まだ ' + c.mada + '</span><span class="chip">完璧 ' + c.perfect + '</span><span class="chip">ミス ' + c.miss + '</span></div>' :
-    '<div class="empty">問題がまだありません。</div>';
 }
 
 /* ---------- ファイル入出力 ---------- */
@@ -787,10 +1080,9 @@ document.getElementById("fileImport").addEventListener("change", function(e){
     try {
       var data = JSON.parse(reader.result);
       if(!data || !Array.isArray(data.subjects) || !Array.isArray(data.problems)) throw new Error("bad format");
-      state = { version: 1, subjects: data.subjects, problems: data.problems };
-      state.problems.forEach(function(p){ if(p.attempts==null){ p.attempts=0; p.correct=0; } });
-      selectedSubjectId = state.subjects.length ? state.subjects[0].id : null;
-      studyQueue = []; dirty = false;
+      state = normalizeData(data);
+      ensureSelection();
+      studyQueue = []; studyWrongIds = []; dirty = false;
       setStatus("「" + file.name + "」を読み込みました。教科 " + state.subjects.length + "件 ・ 問題 " + state.problems.length + "問です。", false);
       toast("読み込みました"); renderAll();
       if(currentScreen==="study") renderStudy();
@@ -799,31 +1091,43 @@ document.getElementById("fileImport").addEventListener("change", function(e){
   };
   reader.readAsText(file);
 });
-document.getElementById("btnClear").addEventListener("click", function(){
-  state = { version: 1, subjects: [], problems: [] };
-  selectedSubjectId = null; studyQueue = [];
+function clearAllData(){
+  state = { version: 1, subjects: [], units: [], problems: [] };
+  selectedSubjectId = null; selectedUnitId = null; studyQueue = []; studyWrongIds = [];
   parsedItems = []; document.getElementById("pasteInput").value = ""; document.getElementById("pasteMsg").textContent = ""; renderPastePreview();
   document.getElementById("fQuestion").value = ""; document.getElementById("fAnswer").value = "";
   document.querySelectorAll("#fChoices input[type='text']").forEach(function(i){ i.value = ""; });
   markDirty();
   toast("すべて消しました"); renderAll(); showScreen("study");
-});
+}
+function confirmClearAll(){
+  openConfirm("すべてのデータを本当に削除しますか？\n教科・単元・問題がすべて消えます。この操作は元に戻せません。", clearAllData);
+}
+document.getElementById("btnClear").addEventListener("click", confirmClearAll);
+document.getElementById("btnClearSettings").addEventListener("click", confirmClearAll);
 document.getElementById("btnSample").addEventListener("click", function(){
   if(state.subjects.length){ toast("すでにデータがあるので、サンプルは入れませんでした"); return; }
   var e1 = { id: uid(), name: "英語" }, e2 = { id: uid(), name: "情報・IT" };
+  var u1 = { id: uid(), subjectId: e1.id, name: "単語" }, u2 = { id: uid(), subjectId: e2.id, name: "基礎" };
   state.subjects = [e1, e2];
+  state.units = [u1, u2];
   state.problems = [
-    { id: uid(), subjectId: e1.id, type: "flashcard", question: "apple", answer: "りんご", choices: [], correctIndex: -1, attempts: 0, correct: 0 },
-    { id: uid(), subjectId: e1.id, type: "flashcard", question: "library", answer: "図書館", choices: [], correctIndex: -1, attempts: 0, correct: 0 },
-    { id: uid(), subjectId: e2.id, type: "choice", question: "コンピュータの「CPU」の役割として正しいものはどれ？", answer: "計算や制御を行う中心の部品", choices: ["データを長く保存する", "計算や制御を行う中心の部品", "画面に絵を出すだけの部品", "電源を入れるボタン"], correctIndex: 1, attempts: 0, correct: 0 }
+    { id: uid(), subjectId: e1.id, unitId: u1.id, type: "flashcard", question: "apple", answer: "りんご", choices: [], correctIndex: -1, attempts: 0, correct: 0 },
+    { id: uid(), subjectId: e1.id, unitId: u1.id, type: "flashcard", question: "library", answer: "図書館", choices: [], correctIndex: -1, attempts: 0, correct: 0 },
+    { id: uid(), subjectId: e2.id, unitId: u2.id, type: "choice", question: "コンピュータの「CPU」の役割として正しいものはどれ？", answer: "計算や制御を行う中心の部品", choices: ["データを長く保存する", "計算や制御を行う中心の部品", "画面に絵を出すだけの部品", "電源を入れるボタン"], correctIndex: 1, attempts: 0, correct: 0 }
   ];
-  selectedSubjectId = e1.id;
+  selectedSubjectId = e1.id; selectedUnitId = u1.id;
   markDirty();
   toast("サンプルを入れました"); renderAll(); showScreen("study");
 });
 
 /* ---------- 初期化 ---------- */
-function renderAll(){ renderSubjects(); renderList(); renderStats(); }
+function renderAll(){ renderSubjects(); renderList(); updateSettingsInfo(); }
+/* 初期データ：埋め込んだ問題集を最初から入れておく（この端末にデータが無い状態で開いたとき用） */
+state = normalizeData(JSON.parse(JSON.stringify(EMBEDDED_DATA)));
+ensureSelection();
+setStatus("最初から問題が入っています（教科" + state.subjects.length + "件・全" + state.problems.length + "問）。変更したら、終わる前に「書き出す」でファイルに保存してください。", false);
+applyTheme("system");
 renderAll();
 renderStudy();
 window.addEventListener("beforeunload", function(e){ if(dirty){ e.preventDefault(); e.returnValue = ""; } });
